@@ -1,0 +1,135 @@
+{
+ "direction": "BDG2",
+ "beta": 0.3,
+ "N": 64,
+ "c": [
+  -0.6,
+  1.2,
+  -0.6,
+  0.0
+ ],
+ "inits": {
+  "empty": {
+   "f_mean": 0.3969179894186667,
+   "f_sd": 0.018396415764035976,
+   "f_first_half": 0.3826415701432433,
+   "f_second_half": 0.41081871345,
+   "action_mean": 555.352,
+   "Sunit_mean": 1851.1733333333334,
+   "height_mean": 3.04,
+   "acceptance": 0.264564,
+   "panel": {
+    "f": {
+     "mean": 0.3970424107142857,
+     "sd": 0.019317370888820358,
+     "frac_defined": 1.0
+    },
+    "d_mm": {
+     "mean": 2.3041517918152814,
+     "sd": 0.06404258002842589,
+     "frac_defined": 1.0
+    },
+    "d_int": {
+     "mean": null,
+     "sd": null,
+     "frac_defined": 0.0
+    },
+    "d_mid": {
+     "mean": null,
+     "sd": null,
+     "frac_defined": 0.0
+    },
+    "height": {
+     "mean": 3.0,
+     "sd": 0.0,
+     "frac_defined": 1.0
+    },
+    "width_frac": {
+     "mean": 0.4423828125,
+     "sd": 0.01631180965672858,
+     "frac_defined": 1.0
+    },
+    "link_frac": {
+     "mean": 0.2784112735529058,
+     "sd": 0.021101996282526937,
+     "frac_defined": 1.0
+    },
+    "ds_peak": {
+     "mean": 3.508682578467356,
+     "sd": 0.018854632534553103,
+     "frac_defined": 1.0
+    },
+    "mean_deg": {
+     "mean": 6.939453125,
+     "sd": 0.21607424611458065,
+     "frac_defined": 1.0
+    },
+    "n_snap_panel": 16
+   },
+   "n_snap": 19,
+   "seed": 77700
+  },
+  "chain": {
+   "f_mean": 0.847328042328,
+   "f_sd": 0.0074628382393802815,
+   "f_first_half": 0.8523702273729729,
+   "f_second_half": 0.8424185463631578,
+   "action_mean": 305.12800000000004,
+   "Sunit_mean": 1017.0933333333335,
+   "height_mean": 15.173333333333334,
+   "acceptance": 0.106244,
+   "panel": {
+    "f": {
+     "mean": 0.84765625,
+     "sd": 0.007648133562224378,
+     "frac_defined": 1.0
+    },
+    "d_mm": {
+     "mean": 1.258347012129188,
+     "sd": 0.013570888180915149,
+     "frac_defined": 1.0
+    },
+    "d_int": {
+     "mean": 1.4459784607410457,
+     "sd": 0.03003878691695717,
+     "frac_defined": 1.0
+    },
+    "d_mid": {
+     "mean": 1.214427673503721,
+     "sd": 0.0401518296018568,
+     "frac_defined": 1.0
+    },
+    "height": {
+     "mean": 15.125,
+     "sd": 0.33071891388307384,
+     "frac_defined": 1.0
+    },
+    "width_frac": {
+     "mean": 0.1494140625,
+     "sd": 0.007751224544134543,
+     "frac_defined": 1.0
+    },
+    "link_frac": {
+     "mean": 0.0644392192462582,
+     "sd": 0.0018970396265073144,
+     "frac_defined": 1.0
+    },
+    "ds_peak": {
+     "mean": 2.545951232466823,
+     "sd": 0.05557098164147068,
+     "frac_defined": 1.0
+    },
+    "mean_deg": {
+     "mean": 3.44140625,
+     "sd": 0.11206240849828947,
+     "frac_defined": 1.0
+    },
+    "n_snap_panel": 16
+   },
+   "n_snap": 19,
+   "seed": 78700
+  }
+ },
+ "init_df": 0.4504100529093333,
+ "equilibrated": false
+}
