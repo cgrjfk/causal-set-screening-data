@@ -9,6 +9,8 @@ crosses 1/2 (hysteresis interval from empty/chain inits). Then
 DeltaF(0) = integral_{mu*}^0 (<R>_dense - <R>_sparse) dmu
 using branch-restricted R means pooled over inits (metastable branch samples).
 Error dominated by mu* location: dDeltaF ~ (<R>_de-<R>_sp) * dmu*.
+
+SUPERSEDED METHOD: the mu-umbrella DeltaF estimator was falsified (sign-unstable across runs); DeltaF values produced by this script are audit trail only and must not be cited quantitatively. See the 'Important correction' section of the repository README.
 """
 
 if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Phase-diagram figures: f(beta) branches + DeltaF(beta) zero crossing."""
+"""Phase-diagram figures: f(beta) branches + DeltaF(beta) zero crossing.
+
+SUPERSEDED METHOD: the mu-umbrella DeltaF estimator was falsified (sign-unstable across runs); DeltaF values produced by this script are audit trail only and must not be cited quantitatively. See the 'Important correction' section of the repository README.
+"""
 
 if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
     print(__doc__)
@@ -31,7 +34,7 @@ print("fig1 done")
 
 mu_path = os.path.join(HERE, "data", "mu", "mu_analysis.json")
 if os.path.exists(mu_path):
-    res = json.load(open(mu_path))
+    res = [r for r in json.load(open(mu_path)) if "_correction" not in r]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
     for ax, d in zip(axes, ("BDG2", "BDG4")):
         for N, mk in [(64, "o"), (96, "s"), (128, "^")]:

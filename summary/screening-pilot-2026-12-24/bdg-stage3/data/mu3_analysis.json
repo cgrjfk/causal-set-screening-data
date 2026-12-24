@@ -1,4 +1,5 @@
 {
+ "_correction": "CORRECTION (2026-12-25): the mu-umbrella DeltaF estimator used to produce the DeltaF values in this file was falsified by later runs (sign-unstable across runs at fixed parameters; interface pinned by initialization parity). The values are retained as an audit trail only and must not be cited quantitatively; only qualitative conclusions (hysteresis / branch structure) stand. See the 'Important correction' section of the repository README and section 6 of the manuscript.",
  "BDG4b004": {
   "point": "BDG4b004",
   "mus": [

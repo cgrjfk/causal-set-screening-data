@@ -17,7 +17,7 @@ structure (0/9600 snapshots pass strict screening at $N=64$–$128$).
 
 ## Contents
 
-887 files in total (excluding `__pycache__` bytecode, which is not part
+888 files in total (excluding `__pycache__` bytecode, which is not part
 of the repository contents).
 
 - `scripts/` — sampler (corrected addable/cover Metropolis–Hastings kernel,
@@ -50,7 +50,7 @@ cc -O2 -DMAXN=64  -DWORDS=1 -o sampler64  screen_sampler.c -lm
 cc -O2 -DMAXN=128 -DWORDS=2 -o sampler128 screen_sampler.c -lm
 # PT sampler used by the mu-umbrella drivers (method superseded, see below)
 cc -O2 -o pt-stage2/pt128mu pt-stage2/pt_sampler.c -lm
-cd ../../..
+cd ../..
 # minimal smoke test (small N, seconds)
 scripts/screening-pilot-2026-12-24/sampler64 --n 16 --c1 -1 --c2 -0.2 \
   --c3 0.2 --c4 -0.2 --seed 1 --proposals 20000 --burnin 5000 \
@@ -96,8 +96,10 @@ prints a warning and omits that ensemble.
 ## Important correction
 
 The $\mu$-umbrella free-energy ($\Delta F$) values in the stage-2/3 reports
-are **superseded**: the occupancy method was falsified by later runs (sign
-instability at fixed parameters). See the correction note in
+and in the summary JSON data (the `mu_analysis.json` / `mu3_analysis.json` /
+`mu_long_analysis.json` files under `summary/`, which carry an in-file
+`_correction` field) are **superseded**: the occupancy method was falsified
+by later runs (sign instability at fixed parameters). See the correction note in
 `reports/causal-set-screening-negative-result-2026-12-24.md` and §6 of the
 manuscript. **Do not cite those $\Delta F$ values quantitatively**; the
 qualitative conclusions rest on hysteresis, branch structure, and the

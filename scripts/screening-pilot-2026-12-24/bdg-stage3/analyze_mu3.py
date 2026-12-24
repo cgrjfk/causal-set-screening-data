@@ -5,7 +5,9 @@ Branches: sparse f<thr vs dense f>=thr, thr in {0.15,0.20,0.25,0.30}
 DeltaF(0)=int_{mu*}^0 (<R>_dense-<R>_sparse) dmu, mu* from pooled
 occupancy crossing 1/2; if no crossing, report occupancy bounds instead.
 Also per-mu f/R, conditional sparse (f<0.15) observables from records,
-and mu=0 snapshot panel + strict P_N."""
+and mu=0 snapshot panel + strict P_N.
+SUPERSEDED METHOD: the mu-umbrella DeltaF estimator was falsified (sign-unstable across runs); DeltaF values produced by this script are audit trail only and must not be cited quantitatively. See the 'Important correction' section of the repository README.
+"""
 
 if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
     print(__doc__)
