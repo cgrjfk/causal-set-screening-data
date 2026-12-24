@@ -1,120 +1,120 @@
-# 从筛选构型到筛选动力学
+# From Screening Configurations to Screening Dynamics
 
 ## From Screening Configurations to Screening Dynamics: Research Proposal
 
 ## English Abstract
 
-Proposal for inverse-search screening of generalized causal-set actions: instead of selecting rare manifoldlike configurations, search action-parameter space for a finite-width basin where manifoldlike configurations are typical and remain so as $N$ grows, under a target-blind protocol with held-out observables. (Report body in Chinese.)
+Proposal for inverse-search screening of generalized causal-set actions: instead of selecting rare manifoldlike configurations, search action-parameter space for a finite-width basin where manifoldlike configurations are typical and remain so as $N$ grows, under a target-blind protocol with held-out observables.
 
-## 因果集中四维流形相的逆问题搜索
+## An inverse-problem search for a four-dimensional manifold phase in causal sets
 
-**英文工作标题：** *From Screening Configurations to Screening Dynamics: An Inverse Search for a Four-Dimensional Manifoldlike Phase in Causal Set Theory*
+**English working title:** *From Screening Configurations to Screening Dynamics: An Inverse Search for a Four-Dimensional Manifoldlike Phase in Causal Set Theory*
 
-**状态：** 研究方案草案，2026-12-24  
-**想法来源：** aily  
-**整理：** Nyx  
-**定位：** 主论文《Target-Blind Continuum Emergence in Causal Set Quantum Gravity》已有协议的执行扩展；不改变已投稿稿件，也不预设结论。主论文已经规定 target-blind 发现、观测量校准与负对照、discovery/withheld/robustness 观测量分工、embedding 只作验证、surviving ensemble 比例、相诊断、粗粒化/RG、普适性、洛伦兹延拓和 Einstein 动力学留出检验。本方案新增的只是把“筛选”落实为广义作用量参数的逆搜索，并用典型性、盆地宽度和有限尺寸标度判断候选相。
-
----
-
-## 摘要
-
-如果目前找不到一个自然的因果集动力学，使其典型构型自动成为有效的四维时空，能否反过来先把“像四维时空”的因果集筛选出来？
-
-本方案的回答是：**可以筛选，但只筛单个构型不够。** 如果四维样构型在原系综中极其稀有，筛选只是条件化或人择选择，并不解释动力学为什么会产生它们。真正有科学含量的问题是：
-
-> 是否存在一个简单的作用量或动力学参数区域，使四维流形样构型从稀有例外变成典型构型，并且这种典型性随系统规模增大而保持？
-
-因此，本项目不把“找到几个 \(d_{\rm MM}\approx4\) 的因果集”当作成功，而是把问题改写成一个**逆动力学问题**：搜索广义作用量参数，使其典型相具有多尺度一致的流形样内禀观测量；再用未参与搜索的观测量、有限尺寸标度和粗粒化稳定性来验证。项目同时设置 target-aware（明确以四维为目标的工程搜索）和 target-blind（先发现内禀相盆地、事后识别维度）两条路线，只有后者或通过严格留出验证的前者，才可能支持“涌现”解释。
+**Status:** Research proposal draft, 2026-12-24  
+**Idea:** aily  
+**Compiled by:** Nyx  
+**Positioning:** An execution extension of the existing protocol of the main paper "Target-Blind Continuum Emergence in Causal Set Quantum Gravity"; it does not change the submitted manuscript and does not presuppose any conclusion. The main paper already prescribes target-blind discovery, observable calibration and negative controls, the discovery/withheld/robustness division of observables, embedding as validation only, the surviving-ensemble fraction, phase diagnostics, coarse-graining/RG, universality, Lorentzian extension, and held-out Einstein-dynamics tests. What this proposal adds is only to implement "screening" as an inverse search over generalized-action parameters, judging candidate phases by typicality, basin width and finite-size scaling.
 
 ---
 
-## 1. 问题与核心区分
+## Abstract
 
-### 1.1 筛选构型：容易，但解释力弱
+If no natural causal-set dynamics can currently be found whose typical configurations automatically become effective four-dimensional spacetime, can one instead first screen out the causal sets that "look like four-dimensional spacetime"?
 
-给定某个基础系综 \(\mu_0(C)\) 和筛选条件 \(A\)，总可以定义条件系综
+This proposal's answer: **screening is possible, but screening individual configurations is not enough.** If four-dimensional-like configurations are extremely rare in the original ensemble, screening is just conditioning or anthropic selection and does not explain why dynamics would produce them. The question with genuine scientific content is:
+
+> Does there exist a simple action or dynamical parameter region in which four-dimensional manifoldlike configurations go from rare exceptions to typical configurations, with that typicality persisting as the system size grows?
+
+This project therefore does not take "finding a few causal sets with \(d_{\rm MM}\approx4\)" as success, but rewrites the problem as an **inverse dynamics problem**: search generalized-action parameters so that the typical phase has multi-scale-consistent manifoldlike intrinsic observables; then validate with observables not involved in the search, finite-size scaling and coarse-graining stability. The project sets up two routes in parallel, target-aware (an engineering search explicitly targeting four dimensions) and target-blind (first discovering intrinsic phase basins, identifying the dimension afterwards); only the latter, or the former passing strict held-out validation, could support an "emergence" interpretation.
+
+---
+
+## 1. Problem and core distinctions
+
+### 1.1 Screening configurations: easy, but weak in explanatory power
+
+Given a base ensemble \(\mu_0(C)\) and a screening condition \(A\), one can always define the conditional ensemble
 
 \[
 \mu_A(C)=\mu_0(C\mid C\in A).
 \]
 
-只要 \(A\) 非空，就能“筛出”四维样因果集。但这没有回答：
+As long as \(A\) is nonempty, four-dimensional-like causal sets can be "screened out". But this does not answer:
 
-1. \(P_{\mu_0}(A)\) 有多小？
-2. 它随元素数 \(N\) 增大是保持有限、幂律衰减，还是指数衰减？
-3. 被筛出的构型是否只是有限尺寸下偶然伪造了某个维度估计器？
-4. 是否存在一个简单动力学，使这些构型成为典型构型？
+1. How small is \(P_{\mu_0}(A)\)?
+2. As the number of elements \(N\) grows, does it stay finite, decay as a power law, or decay exponentially?
+3. Are the screened-out configurations merely faking some dimension estimator by finite-size accident?
+4. Does a simple dynamics exist that makes these configurations typical?
 
-因果集样本空间在熵上由 Kleitman–Rothschild 型三层偏序等非流形结构主导；已有文献明确指出，动力学不仅要压制非连续统样构型，还要使 \(d=4\) 在经典极限中占主导。参见 Cunningham 与 Surya 对 dimensionally restricted causal set dynamics 的讨论：[arXiv:1908.11647](https://arxiv.org/abs/1908.11647)。
+The causal-set sample space is entropically dominated by non-manifold structures such as Kleitman–Rothschild-type three-layer posets; the literature explicitly notes that dynamics must not only suppress non-continuum-like configurations but also make \(d=4\) dominate in the classical limit. See Cunningham and Surya's discussion of dimensionally restricted causal set dynamics: [arXiv:1908.11647](https://arxiv.org/abs/1908.11647).
 
-因此，筛选构型可以作为诊断工具，却不能单独作为动力学解释。
+Screening configurations can therefore serve as a diagnostic tool, but cannot by itself serve as a dynamical explanation.
 
-### 1.2 筛选动力学：本项目的主要问题
+### 1.2 Screening dynamics: this project's main question
 
-本项目搜索的不是单个 \(C\)，而是作用量参数 \(\theta\)。成功标准不是“存在一个通过筛选的构型”，而是：
+What this project searches is not an individual \(C\) but action parameters \(\theta\). The success criterion is not "a configuration passing the screening exists", but that
 
 \[
 P_N(\theta)
 =
 \Pr_{C\sim\pi_{N,\theta}}
-\left[C\text{ 通过多尺度流形样筛选}\right]
+\left[C\text{ passes the multi-scale manifoldlike screening}\right]
 \]
 
-在 \(N\) 增大时不塌缩，并且最优参数区域不随 \(N\) 无限漂移或收缩成测度零的精细调节点。
+does not collapse as \(N\) grows, and the optimal parameter region does not drift indefinitely with \(N\) or shrink to a measure-zero fine-tuned point.
 
-这把问题从“大海捞针”变成“寻找一个相”。
+This turns the problem from "looking for a needle in a haystack" into "looking for a phase".
 
-### 1.3 两条路线
+### 1.3 Two routes
 
-**路线 A：target-aware 逆设计。**  
-明确使用四维 sprinkling 的内禀观测量作为目标，搜索作用量参数。它的价值是工程性和探索性：快速判断参数空间中是否存在候选区域。缺点是可能把答案写进目标函数，因此不能直接声称发现了自然涌现。
+**Route A: target-aware inverse design.**  
+Explicitly use the intrinsic observables of four-dimensional sprinklings as the target and search action parameters. Its value is engineering and exploratory: quickly judging whether candidate regions exist in parameter space. Its drawback is that it may write the answer into the objective function, so it cannot directly claim to have discovered natural emergence.
 
-**路线 B：target-blind 相发现。**  
-扫描作用量参数，只记录内禀观测量，不在搜索阶段指定四维；先寻找参数空间中的稳定相盆地、双峰结构、磁化率峰和标度一致区域，之后才识别各盆地的有效维度。路线 B 与主论文的 target-blind 纪律一致，是本项目希望最终支持强结论的路线。
+**Route B: target-blind phase discovery.**  
+Scan action parameters recording only intrinsic observables, without specifying four dimensions at the search stage; first look for stable phase basins, bimodal structures, susceptibility peaks and scaling-consistent regions in parameter space, and only afterwards identify each basin's effective dimension. Route B is consistent with the main paper's target-blind discipline and is the route this project hopes will ultimately support strong conclusions.
 
-两条路线可以共用代码和数据，但结论等级必须分开报告。
-
----
-
-## 2. 研究问题与假设
-
-### 主问题
-
-在由区间丰度线性组合构成的广义因果集作用量族中，是否存在一个简单、有限宽度的参数区域，使典型构型在多个尺度上一致地表现为四维流形样结构，并随 \(N\) 增大保持典型？
-
-### 可证伪假设
-
-**H0：不存在稳定流形相。**  
-在所探索的作用量族和参数范围内，四维样构型始终只是稀有尾部；\(P_N\) 随 \(N\) 快速衰减，或候选参数随 \(N\) 持续漂移。
-
-**H1：存在有限尺寸候选盆地，但不是连续统相。**  
-小 \(N\) 时可以找到四维样典型构型，但增大 \(N\) 后维度估计器彼此分离、粗粒化不稳定，或留出观测量失败。
-
-**H2：存在候选流形相。**  
-存在有限宽度的参数区域，使 \(P_N\) 保持 \(O(1)\)，多尺度维度估计一致，参数流随 \(N\) 收敛或形成可解释的 RG 轨迹，并且留出观测量通过。
-
-**H3：存在非四维的稳定连续统样相。**  
-target-blind 扫描发现稳定盆地，但事后识别为二维、三维、非局域连续统或其他结构。这同样是有效科学结果，不能因为不是四维而隐藏。
+The two routes may share code and data, but their conclusion levels must be reported separately.
 
 ---
 
-## 3. 模型定义
+## 2. Research question and hypotheses
 
-### 3.1 状态空间与测度
+### Main question
 
-第一阶段沿用主论文的设定：
+In the generalized causal-set action family formed by linear combinations of interval abundances, does there exist a simple, finite-width parameter region in which typical configurations consistently appear as four-dimensional manifoldlike structures across multiple scales and remain typical as \(N\) grows?
 
-- 状态为 \(N\) 个自然标记元素的偏序 \(C\)；
-- 基础测度为自然标记偏序上的均匀测度；
-- 使用已修正的 addable/remove-cover MCMC 核；
-- 所有结论明确限定在该测度、作用量族、系统尺寸和采样方法内。
+### Falsifiable hypotheses
 
-自然标记测度与无标记同构类计数并不等价。后续必须做测度敏感性检查，不能把某一测度下的相直接宣称为普适结论。
+**H0: No stable manifold phase exists.**  
+Within the explored action family and parameter range, four-dimensional-like configurations remain only a rare tail; \(P_N\) decays rapidly with \(N\), or the candidate parameters keep drifting with \(N\).
 
-### 3.2 广义作用量族
+**H1: A finite-size candidate basin exists, but it is not a continuum phase.**  
+Four-dimensional-like typical configurations can be found at small \(N\), but as \(N\) increases the dimension estimators separate from one another, coarse-graining is unstable, or held-out observables fail.
 
-沿用主论文记号：\(N_k(C)\) 表示内部恰有 \(k-1\) 个元素的关系数，因此 \(N_1\) 是 link 数。已知作用量包括
+**H2: A candidate manifold phase exists.**  
+There is a finite-width parameter region in which \(P_N\) stays \(O(1)\), multi-scale dimension estimates agree, the parameter flow converges with \(N\) or forms an interpretable RG trajectory, and held-out observables pass.
+
+**H3: A non-four-dimensional stable continuum-like phase exists.**  
+The target-blind scan discovers a stable basin, but it is afterwards identified as two-dimensional, three-dimensional, a nonlocal continuum, or some other structure. This is equally a valid scientific result and must not be hidden for not being four-dimensional.
+
+---
+
+## 3. Model definition
+
+### 3.1 State space and measure
+
+Stage 1 follows the main paper's setup:
+
+- States are posets \(C\) on \(N\) naturally labelled elements;
+- The base measure is the uniform measure on naturally labelled posets;
+- The corrected addable/remove-cover MCMC kernel is used;
+- All conclusions are explicitly restricted to that measure, action family, system sizes and sampling method.
+
+The naturally labelled measure is not equivalent to unlabelled isomorphism-class counting. Measure-sensitivity checks must follow; a phase under one measure must not be directly proclaimed a universal conclusion.
+
+### 3.2 Generalized action family
+
+Following the main paper's notation: \(N_k(C)\) denotes the number of relations with exactly \(k-1\) elements in their interior, so \(N_1\) is the number of links. Known actions include
 
 \[
 S_{\rm BDG}^{(2)}=N-2N_1+4N_2-2N_3,
@@ -124,16 +124,16 @@ S_{\rm BDG}^{(2)}=N-2N_1+4N_2-2N_3,
 S_{\rm BDG}^{(4)}=N-N_1+9N_2-16N_3+8N_4.
 \]
 
-BDG 作用量在 sprinkling 连续统极限下与 Einstein–Hilbert 作用量及边界项相联系，见 [On the continuum limit of Benincasa–Dowker–Glaser causal set action](https://arxiv.org/html/2007.13192)。本项目不预设 BDG 系数必然正确，而是把它们作为参数空间中的地标。
+The BDG action is related in the sprinkling continuum limit to the Einstein–Hilbert action and boundary terms; see [On the continuum limit of Benincasa–Dowker–Glaser causal set action](https://arxiv.org/html/2007.13192). This project does not presuppose that the BDG coefficients are necessarily correct, but treats them as landmarks in parameter space.
 
-定义广义作用量方向
+Define a generalized action direction
 
 \[
 S_\theta(C)=\sum_{k=1}^{K}\theta_k N_k(C),
 \qquad \|\theta\|_2=1,
 \]
 
-以及欧氏化统计权重
+and the Euclideanized statistical weight
 
 \[
 \pi_{N,\beta,\theta}(C)
@@ -141,112 +141,112 @@ S_\theta(C)=\sum_{k=1}^{K}\theta_k N_k(C),
 \exp\left[\beta S_\theta(C)\right].
 \]
 
-这里 \(\theta\) 表示作用量方向，\(\beta\) 表示强度。固定 \(N\) 时，与 \(N\) 成正比的常数项不影响分布，因此不单独搜索 \(\theta_0N\)。
+Here \(\theta\) denotes the action direction and \(\beta\) the strength. At fixed \(N\), a constant term proportional to \(N\) does not affect the distribution, so \(\theta_0N\) is not searched separately.
 
-第一阶段取 \(K=3\)，第二阶段取 \(K=4\)，必要时再扩展到 \(K=5\)。参数越少，越容易判断候选作用量是否简单；若只有高维参数空间中的极窄区域有效，应优先怀疑过拟合或精细调参。
+Stage 1 takes \(K=3\), Stage 2 takes \(K=4\), extending to \(K=5\) if necessary. The fewer the parameters, the easier it is to judge whether a candidate action is simple; if only an extremely narrow region of a high-dimensional parameter space works, overfitting or fine-tuning should be suspected first.
 
-### 3.3 符号与物理解释边界
+### 3.3 Sign and physical-interpretation boundaries
 
-本项目首先研究的是欧氏化统计系综中的相结构。它不能自动等同于洛伦兹路径积分
+This project first studies phase structure in the Euclideanized statistical ensemble. It cannot automatically be equated with dynamical conclusions for the Lorentzian path integral
 
 \[
-\sum_C e^{iS(C)/\hbar}
+\sum_C e^{iS(C)/\hbar}.
 \]
 
-的动力学结论。任何候选相都必须明确标注为“欧氏化系综中的候选流形相”，之后再讨论解析延拓、量子测度和洛伦兹动力学之间的关系。
+Any candidate phase must be explicitly labelled a "candidate manifold phase in the Euclideanized ensemble", with the relations among analytic continuation, the quantum measure and Lorentzian dynamics discussed afterwards.
 
 ---
 
-## 4. 筛选器：不能只看一个维度数
+## 4. The screener: not just one dimension number
 
-### 4.1 为什么单个估计器不够
+### 4.1 Why a single estimator is not enough
 
-Myrheim–Meyer 维度和 midpoint scaling 维度都是因果集文献中的标准内禀估计器，见 Carlip 的综述 [Dimension and Dimensional Reduction in Quantum Gravity](https://arxiv.org/pdf/arXiv:1705.05417.pdf)。但单个估计器可以被非流形结构伪造。
+The Myrheim–Meyer dimension and the midpoint scaling dimension are both standard intrinsic estimators in the causal-set literature; see Carlip's review [Dimension and Dimensional Reduction in Quantum Gravity](https://arxiv.org/pdf/arXiv:1705.05417.pdf). But a single estimator can be faked by non-manifold structures.
 
-2026-12-24 的内部小校准中，\(N=256\)：
+In an internal small calibration on 2026-12-24, at \(N=256\):
 
-| 系综 | ordering fraction | \(d_{\rm MM}\) | 区间维度 | 高度 | link fraction |
+| Ensemble | ordering fraction | \(d_{\rm MM}\) | Interval dimension | Height | link fraction |
 |---|---:|---:|---:|---:|---:|
-| 四维 sprinkling，12 个样本 | \(0.092\pm0.008\) | \(4.103\pm0.105\) | \(4.095\pm0.199\) | \(6.25\pm0.60\) | \(0.565\pm0.028\) |
-| 调参随机 DAG，8 个样本 | \(0.099\pm0.014\) | \(4.023\pm0.174\) | \(2.303\pm0.086\) | \(10.88\pm1.05\) | \(0.170\pm0.023\) |
+| Four-dimensional sprinkling, 12 samples | \(0.092\pm0.008\) | \(4.103\pm0.105\) | \(4.095\pm0.199\) | \(6.25\pm0.60\) | \(0.565\pm0.028\) |
+| Tuned random DAG, 8 samples | \(0.099\pm0.014\) | \(4.023\pm0.174\) | \(2.303\pm0.086\) | \(10.88\pm1.05\) | \(0.170\pm0.023\) |
 
-随机 DAG 能伪造全局 \(d_{\rm MM}\approx4\)，却不能同时伪造区间维度、高度和 link fraction。这组数只是方案校准，不是正式研究结果；正式工作必须预注册样本数、种子、阈值和不确定度计算方法。
+A random DAG can fake the global \(d_{\rm MM}\approx4\) but cannot simultaneously fake the interval dimension, height and link fraction. These numbers are only proposal calibration, not formal research results; formal work must preregister sample sizes, seeds, thresholds and uncertainty-calculation methods.
 
-### 4.2 搜索阶段观测量向量
+### 4.2 Search-stage observable vector
 
-对每个构型计算内禀、重标记不变的观测量向量 \(O(C)\)，至少包括：
+For each configuration, compute an intrinsic, relabelling-invariant observable vector \(O(C)\), including at least:
 
-1. ordering fraction \(f_{\rm ord}\)；
-2. 全局 Myrheim–Meyer 维度 \(d_{\rm MM}\)；
-3. 多个区间规模阈值下的区间维度 \(d_{\rm int}(m_{\min})\)；
-4. midpoint scaling 维度 \(d_{\rm mid}\)；
-5. 高度 \(h\)、Mirsky rank width \(w\) 及 \(h/w\)；
-6. 区间丰度比例 \(a_0,a_1,a_2,a_3\) 与归一化区间矩；
-7. 非局域诊断 \(C_{\rm NL}=f_{\rm long}-f_{\rm ord}\)；
-8. rank-band heterogeneity；
-9. degree heterogeneity；
-10. 随机 thinning 到 \(p=1/2\)、\(1/4\) 后的观测量漂移。
+1. ordering fraction \(f_{\rm ord}\);
+2. global Myrheim–Meyer dimension \(d_{\rm MM}\);
+3. interval dimension \(d_{\rm int}(m_{\min})\) at several interval-size thresholds;
+4. midpoint scaling dimension \(d_{\rm mid}\);
+5. height \(h\), Mirsky rank width \(w\), and \(h/w\);
+6. interval-abundance proportions \(a_0,a_1,a_2,a_3\) and normalized interval moments;
+7. nonlocal diagnostic \(C_{\rm NL}=f_{\rm long}-f_{\rm ord}\);
+8. rank-band heterogeneity;
+9. degree heterogeneity;
+10. observable drift after random thinning to \(p=1/2\), \(1/4\).
 
-筛选不应只使用硬阈值。建议同时报告：
+Screening should not use hard thresholds only. It is recommended to report simultaneously:
 
-- 每个观测量的分布，而不只是均值；
-- 多个维度估计器之间的一致性；
-- 观测量随区间规模和 \(N\) 的变化；
-- 通过率 \(P_N\) 及其置信区间；
-- 条件筛选的自由能代价 \(-\log P_N\)，以及它与 \(N\)、\(N^2\) 的标度关系。
+- the distribution of each observable, not just its mean;
+- consistency among the several dimension estimators;
+- how observables vary with interval size and \(N\);
+- the pass rate \(P_N\) and its confidence interval;
+- the free-energy cost of conditional screening, \(-\log P_N\), and its scaling with \(N\) and \(N^2\).
 
-### 4.3 留出观测量
+### 4.3 Held-out observables
 
-以下观测量不参与参数搜索，只在候选区域冻结后验证：
+The following observables take no part in the parameter search and are used for validation only after a candidate region is frozen:
 
-1. spectral dimension 或 causal spectral dimension；
-2. 因果集传播子或 d'Alembertian 对测试场的响应；
-3. BDG 作用量密度及其对曲率样扰动的响应；
-4. 粗粒化前后的有效参数流；
-5. 不同微观作用量扰动下的普适性；
-6. 最后阶段才允许使用的 faithful embedding 诊断。
+1. spectral dimension or causal spectral dimension;
+2. the causal-set propagator or d'Alembertian response to test fields;
+3. BDG action density and its response to curvature-like perturbations;
+4. the effective parameter flow before and after coarse-graining;
+5. universality under different microscopic-action perturbations;
+6. faithful-embedding diagnostics, allowed only at the final stage.
 
-这样可以避免“用四维定义筛选器，再宣布筛出了四维”的循环论证。
+This avoids the circular argument of "defining the screener by four-dimensionality, then announcing that four-dimensionality was screened out".
 
 ---
 
-## 5. 搜索方法
+## 5. Search methods
 
-### 5.1 阶段 0：校准与负对照
+### 5.1 Stage 0: calibration and negative controls
 
-在搜索动力学之前，先冻结筛选器并校准以下系综：
+Before searching dynamics, freeze the screener and calibrate the following ensembles:
 
-- \(d=2,3,4,5\) 的 Minkowski sprinkling；
-- Kleitman–Rothschild 型三层偏序；
-- 平衡与非平衡 layered posets；
-- 能伪造 \(d_{\rm MM}\) 的随机 DAG；
-- 对四维 sprinkling 做随机 rewiring 得到的破坏对照；
-- 链、反链和近全序结构。
+- Minkowski sprinklings at \(d=2,3,4,5\);
+- Kleitman–Rothschild-type three-layer posets;
+- balanced and unbalanced layered posets;
+- random DAGs that can fake \(d_{\rm MM}\);
+- destruction controls obtained by randomly rewiring four-dimensional sprinklings;
+- chains, antichains and near-total-order structures.
 
-目标不是让筛选器“认出四维”这么简单，而是测出它的假阳性、假阴性以及各观测量在有限 \(N\) 下的自然涨落。
+The goal is not merely to let the screener "recognize four dimensions", but to measure its false positives, false negatives, and each observable's natural fluctuations at finite \(N\).
 
-### 5.2 阶段 1：低维参数扫描
+### 5.2 Stage 1: low-dimensional parameter scan
 
-先扫描可解释的低维子空间：
+First scan interpretable low-dimensional subspaces:
 
-1. BDG2、BDG4 与 link action 之间的插值；
-2. \(\beta\) 的一维扫描；
-3. \(K=3\) 参数球面上的粗网格或随机方向；
-4. 每个参数点使用空集、全序和随机结构等多种初始化。
+1. interpolations among BDG2, BDG4 and the link action;
+2. one-dimensional scans of \(\beta\);
+3. a coarse grid or random directions on the \(K=3\) parameter sphere;
+4. several initializations at each parameter point, such as the empty set, total order and random structures.
 
-记录相图中的：
+Record in the phase diagram:
 
-- \(P_N(\beta,\theta)\)；
-- 观测量均值、方差和双峰性；
-- susceptibility 型涨落峰；
-- 初始化依赖性；
-- 自相关时间和有效样本量 ESS。
+- \(P_N(\beta,\theta)\);
+- observable means, variances and bimodality;
+- susceptibility-type fluctuation peaks;
+- initialization dependence;
+- autocorrelation times and effective sample size ESS.
 
-这一阶段的目标是找盆地，不是急于优化到某个单点。
+The goal of this stage is to find basins, not to rush to optimize a single point.
 
-### 5.3 阶段 2：逆问题优化
+### 5.3 Stage 2: inverse-problem optimization
 
-对 target-aware 路线，可把目标写成多目标函数：
+For the target-aware route, the objective can be written as a multi-objective function:
 
 \[
 \mathcal{L}(\beta,\theta)
@@ -257,14 +257,14 @@ D_{\rm panel}
 -\lambda_{\rm typ}\log P_N(\beta,\theta),
 \]
 
-其中：
+where:
 
-- \(D_{\rm panel}\) 衡量典型观测量与四维校准分布的距离；
-- \(\mathcal{R}(\theta)\) 惩罚参数复杂度和极窄盆地；
-- \(\mathcal{M}\) 惩罚未平衡、初始化依赖和过长自相关；
-- \(-\log P_N\) 奖励典型性，而不是只奖励偶然样本。
+- \(D_{\rm panel}\) measures the distance between typical observables and the four-dimensional calibration distribution;
+- \(\mathcal{R}(\theta)\) penalizes parameter complexity and extremely narrow basins;
+- \(\mathcal{M}\) penalizes non-equilibration, initialization dependence and overlong autocorrelation;
+- \(-\log P_N\) rewards typicality rather than merely occasional samples.
 
-由于作用量对区间计数是线性的，指数族恒等式给出
+Because the action is linear in the interval counts, the exponential-family identity gives
 
 \[
 \frac{\partial \langle O\rangle_{\beta,\theta}}
@@ -274,248 +274,248 @@ D_{\rm panel}
 \operatorname{Cov}_{\beta,\theta}(O,N_k).
 \]
 
-因此可以用类似 Boltzmann learning / maximum-entropy inverse problem 的梯度方法更新参数。逆 Ising 与最大熵模型正是通过调整耦合来匹配观测量期望，见 [Inverse Ising inference](https://arxiv.org/html/1706.08466)。但在本项目中，匹配四维 sprinkling 的矩只能算 target-aware 工程搜索，不能自动升级为涌现证据。
+Gradient methods akin to Boltzmann learning / maximum-entropy inverse problems can therefore be used to update the parameters. Inverse Ising and maximum-entropy models likewise adjust couplings to match observable expectations; see [Inverse Ising inference](https://arxiv.org/html/1706.08466). But in this project, matching the moments of a four-dimensional sprinkling counts only as target-aware engineering search and cannot automatically be upgraded to evidence of emergence.
 
-优化算法可比较：
+Optimization algorithms to compare:
 
-- 随机搜索与局部爬山；
-- Bayesian optimization；
-- CMA-ES 或其他无梯度优化；
-- 基于协方差的梯度更新；
-- 多目标 Pareto 前沿，而不是把所有目标过早压成一个分数。
+- random search and local hill-climbing;
+- Bayesian optimization;
+- CMA-ES or other gradient-free optimization;
+- covariance-based gradient updates;
+- a multi-objective Pareto frontier, rather than compressing all objectives into one score too early.
 
-### 5.4 阶段 3：target-blind 相发现
+### 5.4 Stage 3: target-blind phase discovery
 
-对同一批参数扫描数据，隐藏维度标签，只使用内禀观测量进行相结构分析：
+On the same batch of parameter-scan data, hide the dimension labels and analyse phase structure using intrinsic observables only:
 
-1. 对观测量做尺度归一化；
-2. 寻找参数空间中观测量分布的突变、双峰和滞后；
-3. 用聚类或流形学习提出候选盆地；
-4. 检查盆地是否在不同 \(N\)、不同初始化和不同随机种子下重复出现；
-5. 冻结盆地定义后，才计算其有效维度并与 sprinkling 校准比较。
+1. scale-normalize the observables;
+2. look for abrupt changes, bimodality and hysteresis in observable distributions over parameter space;
+3. propose candidate basins by clustering or manifold learning;
+4. check whether basins recur at different \(N\), under different initializations and different random seeds;
+5. only after freezing the basin definition, compute its effective dimension and compare with sprinkling calibration.
 
-聚类本身不是证据。若盆地只在某一种归一化或某一个聚类算法下出现，应判定为分析伪影。
+Clustering itself is not evidence. If a basin appears only under one normalization or one clustering algorithm, it should be judged an analysis artefact.
 
-### 5.5 阶段 4：有限尺寸标度
+### 5.5 Stage 4: finite-size scaling
 
-对候选区域至少研究
+For candidate regions, study at least
 
 \[
 N=64,\;128,\;256,\;512
 \]
 
-并在计算允许时扩展到 \(N=1024\)。核心标度量包括：
+extending to \(N=1024\) when computation allows. Core scaling quantities include:
 
-- \(P_N\) 是否保持 \(O(1)\)；
-- \(-\log P_N\) 随 \(N\) 的增长方式；
-- 候选参数中心 \(\theta_N\) 是否收敛；
-- 盆地宽度是否随 \(N\) 收缩；
-- \(d_{\rm MM}\)、\(d_{\rm int}\)、\(d_{\rm mid}\) 是否趋于一致；
-- 高度是否符合候选维度的标度预期；
-- thinning 后观测量是否保持；
-- 相变附近涨落峰是否形成有限尺寸标度塌缩。
+- whether \(P_N\) stays \(O(1)\);
+- how \(-\log P_N\) grows with \(N\);
+- whether the candidate parameter centre \(\theta_N\) converges;
+- whether the basin width shrinks with \(N\);
+- whether \(d_{\rm MM}\), \(d_{\rm int}\) and \(d_{\rm mid}\) tend to agree;
+- whether the height matches the scaling expected for the candidate dimension;
+- whether observables persist after thinning;
+- whether fluctuation peaks near the transition form a finite-size scaling collapse.
 
-若每个 \(N\) 都需要重新精细调参，且盆地宽度快速趋于零，则结论应是有限尺寸伪候选，而不是连续统相。
+If every \(N\) requires fresh fine-tuning and the basin width rapidly tends to zero, the conclusion should be a finite-size pseudo-candidate, not a continuum phase.
 
-### 5.6 阶段 5：留出验证与普适性
+### 5.6 Stage 5: held-out validation and universality
 
-冻结候选参数区域后，再运行留出观测量：
+After freezing a candidate parameter region, run the held-out observables:
 
-1. 谱维度与传播子；
-2. d'Alembertian / BDG 曲率响应；
-3. 粗粒化后的有效作用量参数流；
-4. 对 \(\theta\) 的小扰动；
-5. 加入 \(N_5\)、link-only 项或其他微观变形后，候选相是否保留；
-6. 改变基础测度或标记约定后，结论是否仍成立。
+1. spectral dimension and propagator;
+2. d'Alembertian / BDG curvature response;
+3. the effective action-parameter flow after coarse-graining;
+4. small perturbations of \(\theta\);
+5. whether the candidate phase survives adding \(N_5\), link-only terms or other microscopic deformations;
+6. whether conclusions still hold after changing the base measure or labelling convention.
 
-只有通过这一阶段，才可以讨论它是否接近 Einstein 动力学。Einstein 方程不能在搜索阶段作为筛选标准。
-
----
-
-## 6. 采样与平衡控制
-
-这是项目最难的数值部分。已修正 kernel 保证目标分布的 detailed balance，但不保证混合快。相变附近可能出现亚稳态、初始化依赖和极长自相关。
-
-每个候选参数点至少报告：
-
-- 多种初始化的结果；
-- burn-in 后的时间序列；
-- integrated autocorrelation time；
-- ESS；
-- 接受率；
-- 不同链之间的一致性；
-- 是否发生相间往返。
-
-必要时使用：
-
-- parallel tempering（在 \(\beta\) 或 \(\theta\) 方向）；
-- Wang–Landau 或 umbrella sampling（在作用量、ordering fraction 或高度方向）；
-- population annealing；
-- histogram reweighting / MBAR，利用作用量对 \(N_k\) 的线性结构在邻近参数间重加权。
-
-重加权只能在分布重叠足够时使用，必须报告有效样本量，不能用外推冒充采样。
-
-未达到平衡标准的参数点应标记为“未判定”，不能因为结果好看就纳入相图结论。
+Only after passing this stage can one discuss whether it approaches Einstein dynamics. The Einstein equations must not serve as a screening criterion at the search stage.
 
 ---
 
-## 7. 成功、失败与停止标准
+## 6. Sampling and equilibration control
 
-### 7.1 候选相的最低标准
+This is the hardest numerical part of the project. The corrected kernel guarantees detailed balance for the target distribution but does not guarantee fast mixing. Near a phase transition there may be metastable states, initialization dependence and extremely long autocorrelation.
 
-一个区域只有同时满足以下条件，才称为候选流形相：
+At each candidate parameter point, report at least:
 
-1. 存在有限宽度的参数盆地，而非孤立调参点；
-2. \(P_N\) 在至少三个连续 \(N\) 上不呈快速衰减；
-3. 至少两个概念不同的维度估计器一致；
-4. 多尺度区间观测量一致；
-5. 多初始化采样达到预先声明的平衡标准；
-6. thinning / 粗粒化后结构不立即崩坏；
-7. 至少一部分留出观测量通过；
-8. 结果对小参数扰动和随机种子稳健。
+- results from several initializations;
+- post-burn-in time series;
+- integrated autocorrelation time;
+- ESS;
+- acceptance rate;
+- consistency among different chains;
+- whether inter-phase round trips occur.
 
-### 7.2 明确的失败结果
+Use when necessary:
 
-以下任一结果都应如实报告：
+- parallel tempering (in the \(\beta\) or \(\theta\) direction);
+- Wang–Landau or umbrella sampling (in the action, ordering-fraction or height direction);
+- population annealing;
+- histogram reweighting / MBAR, exploiting the action's linear structure in \(N_k\) to reweight between neighbouring parameters.
 
-- 四维样构型只能靠条件筛选得到，\(P_N\) 指数衰减；
-- 候选盆地随 \(N\) 消失或参数中心持续漂移；
-- 只有 \(d_{\rm MM}\) 像四维，其他观测量不一致；
-- 候选相依赖未平衡链或特定初始化；
-- 只有 target-aware 搜索能找到，target-blind 扫描没有对应盆地；
-- 留出观测量显示强非局域性或非 Einstein 动力学；
-- 稳定盆地存在，但维度不是四。
+Reweighting may be used only when distribution overlap is sufficient; the effective sample size must be reported, and extrapolation must not masquerade as sampling.
 
-负结果仍然有价值，因为它能区分“筛选技巧”与“动力学相”。
-
-### 7.3 停止规则
-
-若在 \(K=3,4\) 的合理参数范围内、完成预注册扫描后仍无有限宽度盆地，不应无限扩大参数空间追逐阳性结果。下一步应先判断失败来自：
-
-1. 作用量族太窄；
-2. 基础测度不合适；
-3. 采样未平衡；
-4. 筛选器不合适；
-5. 该欧氏化系综中确实不存在目标相。
-
-只有在能提出新的理论理由时，才扩展作用量族。
+Parameter points not meeting the equilibration standard should be marked "undetermined" and must not be included in phase-diagram conclusions just because the results look good.
 
 ---
 
-## 8. 与已有工作的关系和新意边界
+## 7. Success, failure and stopping criteria
 
-本项目不能声称以下想法本身是新的：
+### 7.1 Minimum criteria for a candidate phase
 
-- 用维度估计器识别 manifoldlike causal sets；
-- dimensionally restricted sample spaces；
-- BDG / link action 对非流形结构的压制；
-- 用 MCMC 研究因果集相变；
-- 用最大熵或逆问题方法由观测量反推耦合。
+A region is called a candidate manifold phase only if it simultaneously satisfies:
 
-已有工作已经在二维和三维 dimensionally restricted 样本空间中发现 action-dominated layered phase 与 entropy-dominated manifoldlike phase 之间的相变。见 [Cunningham & Surya, arXiv:1908.11647](https://arxiv.org/abs/1908.11647)。
+1. a finite-width parameter basin exists, not an isolated tuned point;
+2. \(P_N\) shows no rapid decay over at least three successive \(N\);
+3. at least two conceptually distinct dimension estimators agree;
+4. multi-scale interval observables agree;
+5. multi-initialization sampling meets the predeclared equilibration standard;
+6. the structure does not immediately collapse under thinning / coarse-graining;
+7. at least some held-out observables pass;
+8. results are robust to small parameter perturbations and random seeds.
 
-其中 target-blind 纪律、观测量分工、surviving ensemble、相诊断、RG/普适性、洛伦兹延拓和 Einstein 留出检验已经写在主论文协议中，不是本方案新提出的概念。本项目潜在的新意只在于执行层面的组合：
+### 7.2 Explicit failure outcomes
 
-1. 不预先限制样本空间维度，而是在完整偏序空间中搜索广义作用量；
-2. 把“筛选构型”升级为“筛选动力学典型性”；
-3. 同时做 target-aware 逆设计与 target-blind 相发现，并严格区分结论等级；
-4. 用 \(P_N\)、盆地宽度和参数流的有限尺寸标度判断候选相是否真实；
-5. 使用已经形式化验证 detailed balance 的修正采样核，并公开平衡诊断。
+Any of the following should be reported as it stands:
 
-在正式写作前仍需系统检索文献，确认是否已有等价的 generalized-action inverse search。未经检索，不宣称“首次”。
+- four-dimensional-like configurations can be obtained only by conditional screening, with \(P_N\) decaying exponentially;
+- the candidate basin disappears with \(N\) or the parameter centre keeps drifting;
+- only \(d_{\rm MM}\) looks four-dimensional while other observables disagree;
+- the candidate phase depends on non-equilibrated chains or a specific initialization;
+- only the target-aware search finds it, with no corresponding basin in the target-blind scan;
+- held-out observables show strong nonlocality or non-Einstein dynamics;
+- a stable basin exists, but its dimension is not four.
 
----
+A negative result still has value, because it can distinguish a "screening trick" from a "dynamical phase".
 
-## 9. 实施计划
+### 7.3 Stopping rules
 
-以下时间为粗略估计，取决于采样混合速度和计算资源。
+If, within a reasonable parameter range for \(K=3,4\) and after completing the preregistered scan, there is still no finite-width basin, one should not expand parameter space indefinitely chasing a positive result. The next step is first to judge whether the failure comes from:
 
-### 第 1 周：筛选器冻结与校准
+1. the action family being too narrow;
+2. the base measure being unsuitable;
+3. sampling not being equilibrated;
+4. the screener being unsuitable;
+5. the target phase genuinely not existing in this Euclideanized ensemble.
 
-- 整理现有 observable panel；
-- 加入 midpoint dimension 和多阈值区间维度；
-- 完成 sprinkling、KR、layered、random DAG 对照；
-- 预注册筛选分数、通过标准和随机种子；
-- 输出校准表和假阳性分析。
-
-### 第 2–3 周：小规模相图扫描
-
-- 在 \(N=64,128\) 扫描 \(\beta\) 与低维 \(\theta\) 子空间；
-- 比较 BDG2、BDG4、link action 及插值方向；
-- 建立平衡诊断和参数点质量标记；
-- 找出候选盆地或确认无明显盆地。
-
-### 第 4–6 周：逆优化与 target-blind 分析
-
-- 对候选区域做局部优化；
-- 检查盆地宽度和参数简洁性；
-- 隐藏维度标签做相盆地分析；
-- 比较 target-aware 与 target-blind 结果是否指向同一区域。
-
-### 第 7–10 周：有限尺寸与留出验证
-
-- 扩展到 \(N=256,512\)；
-- 测 \(P_N\)、参数漂移和观测量标度；
-- 运行谱维度、传播子或 d'Alembertian 等留出测试；
-- 做测度、初始化和微观扰动敏感性分析。
-
-### 第 11–12 周：总结与写作判断
-
-- 汇总相图、标度图和失败区域；
-- 判断结果属于 H0、H1、H2 或 H3；
-- 决定是否形成论文、短报告或终止该方向；
-- 公开代码、种子、参数表和未平衡点清单。
+The action family should be extended only when a new theoretical reason can be given.
 
 ---
 
-## 10. 主要风险
+## 8. Relation to existing work and novelty boundaries
 
-### 10.1 把目标写进筛选器
+This project cannot claim the following ideas themselves as new:
 
-若用四维 sprinkling 的全部观测量训练筛选器，再用同一批观测量宣布成功，就是循环论证。解决办法是 target-blind 路线、留出观测量和跨 \(N\) 验证。
+- identifying manifoldlike causal sets with dimension estimators;
+- dimensionally restricted sample spaces;
+- suppression of non-manifold structures by BDG / link actions;
+- studying causal-set phase transitions with MCMC;
+- inferring couplings from observables by maximum-entropy or inverse-problem methods.
 
-### 10.2 有限尺寸伪相
+Existing work has already found, in two- and three-dimensional dimensionally restricted sample spaces, a phase transition between an action-dominated layered phase and an entropy-dominated manifoldlike phase. See [Cunningham & Surya, arXiv:1908.11647](https://arxiv.org/abs/1908.11647).
 
-小 \(N\) 时许多结构都能伪造维度。必须看标度，而不是只看某一个 \(N\) 的漂亮数字。
+Among these, the target-blind discipline, the division of observables, the surviving ensemble, phase diagnostics, RG/universality, Lorentzian extension and held-out Einstein tests are already written into the main paper's protocol and are not concepts newly proposed here. This project's potential novelty lies only in the combination at the execution level:
 
-### 10.3 采样未平衡
+1. not restricting the sample-space dimension in advance, but searching generalized actions in the full poset space;
+2. upgrading "screening configurations" to "screening dynamical typicality";
+3. doing target-aware inverse design and target-blind phase discovery simultaneously, with conclusion levels strictly distinguished;
+4. judging whether a candidate phase is genuine by the finite-size scaling of \(P_N\), basin width and parameter flow;
+5. using the corrected sampling kernel whose detailed balance has been formally verified, and publishing equilibration diagnostics.
 
-相变附近最容易出现“结果好看但链没混匀”。所有候选点必须通过多初始化和 ESS 检查。
-
-### 10.4 参数过拟合
-
-参数越多，越容易在有限 \(N\) 下拟合目标。优先低维、稀疏、有限宽度盆地，并惩罚复杂度。
-
-### 10.5 测度依赖
-
-自然标记均匀测度不是唯一选择。若候选相只在一种测度下存在，必须明确限定结论。
-
-### 10.6 欧氏化与洛伦兹动力学的差距
-
-欧氏化系综中的流形相不自动证明洛伦兹量子动力学。论文表述必须守住这一边界。
-
-### 10.7 边界与拓扑效应
-
-有限 sprinkling diamond、全局拓扑和边界项都会影响观测量。后续需要比较不同区域形状或拓扑设定，避免把边界效应误认为体相。
+Before formal writing, the literature still needs a systematic search to confirm whether an equivalent generalized-action inverse search already exists. Without that search, no claim of "first" is made.
 
 ---
 
-## 11. 预期产出
+## 9. Implementation plan
 
-无论结果正负，项目应产出：
+The times below are rough estimates, depending on sampling mixing speed and computational resources.
 
-1. 一个公开、可复现的筛选器与校准数据集；
-2. 广义作用量参数空间的相图；
-3. \(P_N\)、盆地宽度和参数漂移的有限尺寸标度分析；
-4. target-aware 与 target-blind 两条路线的对照；
-5. 未平衡参数点和失败区域的完整记录；
-6. 对候选相或负结果的明确判定；
-7. 若结果足够强，再形成独立论文；若结果为负，形成方法学短报告或并入主论文后续工作。
+### Week 1: screener freezing and calibration
+
+- Organize the existing observable panel;
+- Add the midpoint dimension and multi-threshold interval dimensions;
+- Complete sprinkling, KR, layered and random-DAG controls;
+- Preregister screening scores, pass criteria and random seeds;
+- Output calibration tables and false-positive analysis.
+
+### Weeks 2–3: small-scale phase-diagram scan
+
+- Scan \(\beta\) and low-dimensional \(\theta\) subspaces at \(N=64,128\);
+- Compare BDG2, BDG4, the link action and interpolation directions;
+- Establish equilibration diagnostics and parameter-point quality flags;
+- Find candidate basins or confirm that none is evident.
+
+### Weeks 4–6: inverse optimization and target-blind analysis
+
+- Locally optimize candidate regions;
+- Check basin width and parameter simplicity;
+- Hide dimension labels and analyse phase basins;
+- Compare whether target-aware and target-blind results point to the same region.
+
+### Weeks 7–10: finite size and held-out validation
+
+- Extend to \(N=256,512\);
+- Measure \(P_N\), parameter drift and observable scaling;
+- Run held-out tests such as spectral dimension, propagator or d'Alembertian;
+- Analyse sensitivity to measure, initialization and microscopic perturbations.
+
+### Weeks 11–12: summary and writing decision
+
+- Summarize phase diagrams, scaling plots and failure regions;
+- Judge whether the result belongs to H0, H1, H2 or H3;
+- Decide whether to form a paper, a short report, or terminate this direction;
+- Publish code, seeds, parameter tables and the list of non-equilibrated points.
 
 ---
 
-## 12. 一句话版本
+## 10. Main risks
 
-> 不问“能不能从一大堆因果集里挑出四维的”，而问“有没有一个简单动力学，使四维流形样结构成为典型、稳定、随规模增长不消失的相”。
+### 10.1 Writing the target into the screener
 
-前者是筛选技巧，后者才是物理问题。
+If the screener is trained on all observables of four-dimensional sprinklings and success is then announced with the same batch of observables, that is circular. The remedies are the target-blind route, held-out observables and cross-\(N\) validation.
+
+### 10.2 Finite-size pseudo-phases
+
+At small \(N\), many structures can fake a dimension. One must look at scaling, not at a pretty number at a single \(N\).
+
+### 10.3 Non-equilibrated sampling
+
+Near a phase transition, "the results look good but the chains have not mixed" is most likely. All candidate points must pass multi-initialization and ESS checks.
+
+### 10.4 Parameter overfitting
+
+The more parameters, the easier it is to fit the target at finite \(N\). Prefer low-dimensional, sparse, finite-width basins and penalize complexity.
+
+### 10.5 Measure dependence
+
+The naturally labelled uniform measure is not the only choice. If a candidate phase exists under only one measure, the conclusion must be explicitly restricted.
+
+### 10.6 The gap between Euclideanization and Lorentzian dynamics
+
+A manifold phase in the Euclideanized ensemble does not automatically prove Lorentzian quantum dynamics. The paper's wording must hold this boundary.
+
+### 10.7 Boundary and topology effects
+
+Finite sprinkling diamonds, global topology and boundary terms all affect observables. Different region shapes or topology settings need comparing later, to avoid mistaking boundary effects for bulk phases.
+
+---
+
+## 11. Expected outputs
+
+Whether the result is positive or negative, the project should produce:
+
+1. a public, reproducible screener and calibration dataset;
+2. a phase diagram of generalized-action parameter space;
+3. finite-size scaling analysis of \(P_N\), basin width and parameter drift;
+4. a comparison of the target-aware and target-blind routes;
+5. a complete record of non-equilibrated parameter points and failure regions;
+6. an explicit verdict on a candidate phase or a negative result;
+7. if the result is strong enough, an independent paper; if negative, a methodological short report or incorporation into the main paper's future work.
+
+---
+
+## 12. One-sentence version
+
+> Do not ask "can four-dimensional ones be picked out of a huge pile of causal sets", but ask "is there a simple dynamics in which four-dimensional manifoldlike structure is a typical, stable phase that does not disappear as the scale grows".
+
+The former is a screening trick; the latter is the physics question.

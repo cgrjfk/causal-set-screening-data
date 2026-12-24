@@ -1,103 +1,102 @@
-# 因果集筛选动力学第三阶段：BDG 式抵消型作用量族再筛
+# Causal-Set Screening Dynamics, Stage 3: Re-screening the BDG-Style Cancelling Action Family
 
-> ⚠️ **更正警告 / CORRECTION — μ-umbrella ΔF 数值已撤回，请勿定量引用。**
-> 本报告中的 μ-umbrella 占据率法自由能差 \(\Delta F\) 数值已被后续运行证伪：同一参数下短跑/长跑给出符号不稳定的结果（界面被初始化奇偶钉住、不迁移）。这些数值仅保留作审计轨迹，**只能作定性指示，不可定量引用**。定性结论（无稳定流形相、稀疏支权重随 \(N\) 塌缩）不依赖这些数值，依据是：双初始化滞回、亚稳分支结构、严格筛选通过率为零、条件系综典型构型为 KR 熵结构、以及 \(N^2\) 惩罚/熵—致密夹击机制。详见综合报告文末更正注与论文 §6。
+> ⚠️ **CORRECTION — μ-umbrella ΔF values withdrawn; do not cite quantitatively.**
 > **EN:** The μ-umbrella \(\Delta F\) values in this report are **superseded**: the occupancy method was falsified by later runs (sign instability at fixed parameters; the interface is pinned by initialization parity). They are retained only as an audit trail and **must not be cited quantitatively** — qualitative indication only. The qualitative conclusions rest on hysteresis, metastable-branch structure, zero strict pass rates, the KR conditional-ensemble structure, and the \(N^2\)-penalty / entropy–dense-pincer mechanisms. See the correction note in the synthesis report and §6 of the manuscript.
 
 ## BDG-Style Cancelling Action Family (Stage 3)
 
 ## English Abstract
 
-We screen Benincasa-Dowker-Glaser-style alternating-sign actions, perturbations, an alternating geometric family, and LP-designed moment-cancelling directions at $N=64$--$128$. Strict screening pass rate is zero everywhere; manifoldlike configurations do not form even a metastable branch in this family. Quantitative $\Delta F$ values herein are superseded (see correction note). (Report body in Chinese.)
+We screen Benincasa-Dowker-Glaser-style alternating-sign actions, perturbations, an alternating geometric family, and LP-designed moment-cancelling directions at $N=64$--$128$. Strict screening pass rate is zero everywhere; manifoldlike configurations do not form even a metastable branch in this family. Quantitative $\Delta F$ values herein are superseded (see correction note).
 
-**日期：** 2026-12-24
-**想法来源：** aily；**执行：** Nyx
-**状态：** 第三阶段完成。**核心结果：抵消型系数确实避开了第二阶段的 \(N^2\) 惩罚机制，但没有换来流形相——对手换成了熵相与致密支。** N=64 共扫 74 个参数点，严格筛选通过率全部为 0，仅 3 个点双初始化平衡且都不是流形样；N=128 对代表点做 μ-umbrella PT，稀疏支（\(f<0.25\)）相对致密支的自由能差 \(\Delta F\approx+290\)（BDG4 β=0.04）/ \(+429\)（LP 设计方向 β=0.04），且稀疏支本身是熵型结构（\(f\approx0.24\)、\(d_{\rm MM}\approx2.9\)），不是四维流形样。即使 μ 惩罚强到 \(-0.30\)，\(f<0.15\) 的构型占比仍为 0。
+**Date:** 2026-12-24
+**Idea:** aily; **Execution:** Nyx
+**Status:** Stage 3 complete. **Core result: cancelling coefficients do avoid the \(N^2\)-penalty mechanism of Stage 2, but they do not buy a manifold phase — the opponents become the entropy phase and the dense branch.** At N=64, 74 parameter points were scanned, the strict screening pass rate was 0 everywhere, and only 3 points equilibrated under both initializations, none of them manifoldlike; at N=128, μ-umbrella PT at representative points gives a free-energy difference of the sparse branch (\(f<0.25\)) relative to the dense branch of \(\Delta F\approx+290\) (BDG4 β=0.04) / \(+429\) (LP-designed direction β=0.04), and the sparse branch itself is an entropy-type structure (\(f\approx0.24\), \(d_{\rm MM}\approx2.9\)), not four-dimensional manifoldlike. Even with the μ penalty as strong as \(-0.30\), the fraction of configurations with \(f<0.15\) remains 0.
 
-数据/脚本：`<historical internal path>/hidden_files/screening-pilot-2026-12-24/bdg-stage3/`（`theory.py`、`lp_design.py`、`scan3.py`、`run_mu3.sh`、`analyze_mu3.py`、`data/` 约 30 MB）。未使用克隆仓库 `repo/` 的任何内容；未改主论文/游戏，未提交/推送/联系任何人。
+Data/scripts: `<historical internal path>/hidden_files/screening-pilot-2026-12-24/bdg-stage3/` (`theory.py`, `lp_design.py`, `scan3.py`, `run_mu3.sh`, `analyze_mu3.py`, `data/`, about 30 MB). No content from the cloned repository `repo/` was used; the main paper/game were not modified, and nothing was submitted/pushed and no one was contacted.
 
 ---
 
-## 1. 一句话结论
+## 1. One-sentence conclusion
 
-第二阶段的塌缩机制是全负系数对稀疏支 \(N_k\sim N^2\) 的惩罚。BDG 式正负交替系数在流形 sprinkling 上确实抵消（BDG4 作用在 d=4 sprinkling 上 \(S/N\approx-0.44\) 近常数，见 §2），所以 \(N^2\) 惩罚不存在；但平衡竞争变成三方：熵相（KR 型，熵 \(\sim O(N^2)\)）、致密/近全序支（作用量 \(O(N)\) 且占优）、流形样稀疏支（作用量 \(O(N)\) 但不占优、熵只有次 \(N^2\) 量级）。在已扫的抵消型族里，流形样构型在任何耦合下都不是典型构型：弱耦合是熵相，强耦合是致密支，中间没有流形窗口。**H0 进一步加强（覆盖抵消型族）；H1/H3 不新增；H2 仍不成立。**
+The collapse mechanism in Stage 2 was the all-negative coefficients' penalty on the sparse branch's \(N_k\sim N^2\). BDG-style alternating-sign coefficients do cancel on manifold sprinklings (BDG4 acting on a d=4 sprinkling has \(S/N\approx-0.44\), near-constant; see §2), so there is no \(N^2\) penalty; but the equilibrium competition becomes three-way: the entropy phase (KR type, entropy \(\sim O(N^2)\)), the dense / near-total-order branch (action \(O(N)\) and favoured), and the manifoldlike sparse branch (action \(O(N)\) but not favoured, entropy only sub-\(N^2\)). In the cancelling family scanned, manifoldlike configurations are typical at no coupling: weak coupling gives the entropy phase, strong coupling gives the dense branch, and there is no manifold window in between. **H0 is further strengthened (now covering the cancelling family); H1/H3 gain nothing new; H2 still does not hold.**
 
-## 2. 参数族设计与理论预判
+## 2. Parameter-family design and theoretical predictions
 
-### 2.1 各分支 \(S/N^2\) 标度（sprinkling/对照系综实测，`theory.py`）
+### 2.1 \(S/N^2\) scaling of each branch (measured on sprinkling/control ensembles, `theory.py`)
 
-单位系数 BDG2 \(=(-2,4,-2,0)\)、BDG4 \(=(-1,9,-16,8)\)（常数项 \(+N\) 不影响采样，已略去）。\(S=\sum c_kN_k\)，权重 \(e^{\beta S}\)。
+Unit-coefficient BDG2 \(=(-2,4,-2,0)\) and BDG4 \(=(-1,9,-16,8)\) (the constant term \(+N\) does not affect sampling and is dropped). \(S=\sum c_kN_k\), weight \(e^{\beta S}\).
 
-| 系综 | BDG2 \(S/N^2\) (N=128→512) | BDG4 \(S/N^2\) (N=128→512) | BDG4 \(S/N\) (N=512) |
+| Ensemble | BDG2 \(S/N^2\) (N=128→512) | BDG4 \(S/N^2\) (N=128→512) | BDG4 \(S/N\) (N=512) |
 |---|---:|---:|---:|
 | sprinkling d=2 | −0.0078 → −0.0019 | −0.0010 → +0.0002 | +0.11 |
 | sprinkling d=3 | −0.0326 → −0.0148 | +0.0039 → +0.0020 | +1.02 |
 | sprinkling d=4 | −0.0414 → −0.0245 | −0.0036 → −0.0006 | −0.30 |
 | sprinkling d=5 | −0.0297 → −0.0212 | −0.0073 → −0.0043 | −2.22 |
-| KR 二部 p=0.5 | −0.249 → −0.251 | −0.124 → −0.125 | −64 |
+| KR bipartite p=0.5 | −0.249 → −0.251 | −0.124 → −0.125 | −64 |
 | layered K=4 | −0.375 | −0.188 | −96 |
-| chain | \(\approx0\)（\(S/N=0\)） | \(\approx0\)（\(S/N\approx0\)） | \(\approx0\) |
-| 随机 DAG p=0.03 | +0.0085 → +0.0063 | −0.0033 → −0.0183 | −9.35 |
+| chain | \(\approx0\) (\(S/N=0\)) | \(\approx0\) (\(S/N\approx0\)) | \(\approx0\) |
+| Random DAG p=0.03 | +0.0085 → +0.0063 | −0.0033 → −0.0183 | −9.35 |
 
-读法：
+How to read this:
 
-- **抵消是真的，但只对匹配维度。** BDG4 在 d=4 上 \(S/N\) 在 N=64…512 间约为 \(-0.42,-0.46,-0.44,-0.30\)，即 \(S=O(N)\)，没有 \(N^2\) 项；BDG2 在 d=2 上 \(S/N\approx-1\) 近常数（加上略去的 \(+N\) 约为 0）。BDG2 作用在 d=4 上则 \(S/N\) 随 \(\sqrt N\) 增长（−3.3→−12.5），无抵消。
-- **KR/layered 被 \(O(N^2)\) 惩罚**（\(c_1<0\) 且 \(N_1\sim\alpha N^2\)、\(N_{2,3,4}\approx0\)）：BDG4 为 \(-0.125\beta N^2\)。但熵相的熵也是 \(O(N^2)\)（自然标记偏序计数由 KR 型主导，熵密度量级 \(0.1\)–\(0.17\)），所以要压过熵相需要 \(\beta\) 达到 \(O(1)\) 量级（BDG4 约 \(\beta\gtrsim1\)，BDG2 约 \(\beta\gtrsim0.7\)，粗估）。
-- **致密支在 \(O(N)\) 上占优。** chain 的 \(S/N\approx0\)，d=4 流形支 \(S/N\approx-0.44\)（BDG4 单位系数），即强耦合下 chain 以约 \(0.44\beta N\) 的作用量优势压过流形支；流形支的熵是次 \(N^2\) 的，补不回 \(O(N)\) 差距，除非系数被改到流形支 \(S/N\) 反超 chain。
-- **BDG4 甚至偏爱 d=3。** d=3 sprinkling 的 BDG4 \(S/N\approx+0.5\)–\(1.0\)，高于 d=4 的 \(-0.44\)。即便流形支赢了，赢的也更可能是三维样而非四维样（与第一轮近三维盆地呼应）。
-- 交替几何族 \(c=(-a,ar,-ar^2,ar^3)\)：r=3 时 d=4 的 \(S/N^2\) 为正且随 N 增长（N=512 时 +0.036），r=2 时为负小量；几何族一般不满足矩抵消，\(S\) 是超线性的，方向由 r 决定，预判不产生稳定流形相，只作对照扫描。
+- **The cancellation is real, but only at the matched dimension.** BDG4 at d=4 has \(S/N\) of about \(-0.42,-0.46,-0.44,-0.30\) over N=64…512, i.e. \(S=O(N)\) with no \(N^2\) term; BDG2 at d=2 has \(S/N\approx-1\), near-constant (about 0 once the dropped \(+N\) is restored). BDG2 acting at d=4 instead has \(S/N\) growing like \(\sqrt N\) (−3.3→−12.5), with no cancellation.
+- **KR/layered are penalized at \(O(N^2)\)** (\(c_1<0\) with \(N_1\sim\alpha N^2\) and \(N_{2,3,4}\approx0\)): \(-0.125\beta N^2\) for BDG4. But the entropy phase's entropy is also \(O(N^2)\) (naturally labelled poset counting is dominated by KR-type structures, entropy density of order \(0.1\)–\(0.17\)), so beating the entropy phase requires β of order \(O(1)\) (roughly \(\beta\gtrsim1\) for BDG4, \(\beta\gtrsim0.7\) for BDG2, rough estimates).
+- **The dense branch wins at \(O(N)\).** The chain has \(S/N\approx0\) and the d=4 manifold branch has \(S/N\approx-0.44\) (unit-coefficient BDG4), i.e. at strong coupling the chain beats the manifold branch by an action advantage of about \(0.44\beta N\); the manifold branch's entropy is sub-\(N^2\) and cannot make up an \(O(N)\) gap unless the coefficients are changed so that the manifold branch's \(S/N\) overtakes the chain's.
+- **BDG4 even prefers d=3.** A d=3 sprinkling has BDG4 \(S/N\approx+0.5\)–\(1.0\), higher than d=4's \(-0.44\). Even if a manifold branch won, the winner would more likely be three-dimensional-like than four-dimensional-like (echoing the near-three-dimensional basin of Round 1).
+- Alternating geometric family \(c=(-a,ar,-ar^2,ar^3)\): at r=3 the d=4 \(S/N^2\) is positive and grows with N (+0.036 at N=512); at r=2 it is small and negative; the geometric family generally does not satisfy moment cancellation, \(S\) is superlinear with direction set by r, and it is predicted not to produce a stable manifold phase, serving only as a control scan.
 
-### 2.2 三个子族
+### 2.2 Three subfamilies
 
-- **(a) BDG 方向缩放**：\(\beta\cdot c_{\rm BDG2}\)，β=0.01…0.60（11 点）；\(\beta\cdot c_{\rm BDG4}\)，β=0.003…0.20（10 点）。含小 β 与进入强耦合的 β。
-- **(b) BDG 扰动邻域**：BDG4 系数逐个乘 ±20%/±30% 的 6 种符号保持扰动模式 × β=0.025/0.04（12 点）；BDG2 同类 4 模式 × β=0.10/0.14（8 点）。
-- **(c) 一般交替族**：几何族 r=1,2,3,4 × 4 个强度（16 点）；以及线性规划设计方向（target-aware，见下）LP1/LP2 及其与 BDG4 的插值（17 点）。
+- **(a) BDG-direction scaling**: \(\beta\cdot c_{\rm BDG2}\), β=0.01…0.60 (11 points); \(\beta\cdot c_{\rm BDG4}\), β=0.003…0.20 (10 points). Includes small β and β entering strong coupling.
+- **(b) BDG perturbation neighbourhoods**: 6 sign-preserving perturbation patterns multiplying BDG4 coefficients individually by ±20%/±30% × β=0.025/0.04 (12 points); 4 analogous BDG2 patterns × β=0.10/0.14 (8 points).
+- **(c) General alternating families**: geometric family r=1,2,3,4 × 4 strengths (16 points); and linear-programming-designed directions (target-aware, see below) LP1/LP2 and their interpolations with BDG4 (17 points).
 
-LP 设计（`lp_design.py`）：固定 \(c_1=-1\)（KR 惩罚标度），约束符号交替、\(|c_k|\le25\)、对 d=4 sprinkling 的 \(N_k\) 比例向量矩抵消 \(c\cdot v_4=0\)、对全部非 d4 对照系综（layered/KR/随机 DAG/d=2,3,5 sprinkling，N=256）压制 \(c\cdot p_e\le0\)。两个目标给出：LP1 \(=(-1,\,12.01,\,-25,\,13.51)\)（最大化 \(\sum c_k\)，流形–chain 的 \(S/N\) 差由 BDG4 的 \(-0.46\) 翻为约 \(+0.45\)，N=128 估算）；LP2 \(=(-1,\,17.20,\,-25,\,0)\)（最大化 N=128 流形–chain 差）。这是本阶段最有希望的方向：它在纸面上同时满足抵消、压制竞争支、流形支 \(O(N)\) 占优。
+LP design (`lp_design.py`): fix \(c_1=-1\) (the KR-penalty scale), constrain alternating signs, \(|c_k|\le25\), moment cancellation \(c\cdot v_4=0\) against the \(N_k\) proportion vector of a d=4 sprinkling, and suppression \(c\cdot p_e\le0\) of all non-d4 control ensembles (layered/KR/random DAG/d=2,3,5 sprinklings, N=256). Two objectives give: LP1 \(=(-1,\,12.01,\,-25,\,13.51)\) (maximizing \(\sum c_k\); the manifold–chain \(S/N\) difference flips from BDG4's \(-0.46\) to about \(+0.45\), N=128 estimate); LP2 \(=(-1,\,17.20,\,-25,\,0)\) (maximizing the N=128 manifold–chain difference). This is the most promising direction of this stage: on paper it simultaneously achieves cancellation, suppression of competing branches, and an \(O(N)\) advantage for the manifold branch.
 
-### 2.3 预判
+### 2.3 Prediction
 
-弱耦合熵相、强耦合致密支、中间至多窄窗口；LP 方向是唯一可能打开窗口的候选，但大系数（\(|c_3|=25\beta\)）会让未列入 LP 约束的构型族有机会钻空子，且混合变差。扫描结果与预判一致（§3）。
+Weak coupling gives the entropy phase, strong coupling the dense branch, with at most a narrow window in between; the LP directions are the only candidates that might open a window, but the large coefficients (\(|c_3|=25\beta\)) give configuration families not included in the LP constraints a chance to slip through, and mixing worsens. The scan results agree with the prediction (§3).
 
-## 3. N=64 扫描结果
+## 3. N=64 scan results
 
-方法沿用前两轮：双初始化 empty/chain，600k 步/链（B2 补跑 10 点为 300k 步，因 CPU 限流），burn-in 150k，多观测量面板 + 对 d=2/3/4 校准的面板距离 + 严格通过率（score<1.5 且 \(d_{\rm MM},d_{\rm int}\) 落入窗口）。平衡判定预先声明：双初始化 \(|\Delta f|<0.03\) 且 \(|\Delta{\rm score}_{d4}|<0.75\)。
+The method follows the first two rounds: dual initialization empty/chain, 600k steps/chain (the 10 B2 supplementary points 300k steps, owing to CPU throttling), burn-in 150k, multi-observable panel + panel distances to the d=2/3/4 calibrations + strict pass rate (score<1.5 with \(d_{\rm MM},d_{\rm int}\) in their windows). The equilibration criterion was declared in advance: dual initialization \(|\Delta f|<0.03\) and \(|\Delta{\rm score}_{d4}|<0.75\).
 
-- **74 个参数点，严格通过率 \(P_{64}\) 全部为 0**（d4 与 d3 标准皆然）。最佳面板距离 score_d4≈2.82（BDG2pert3 β=0.10，未平衡），远离通过线 1.5；对比第一轮全负族最佳平衡点 score=1.32。
-- **仅 3 个点达到平衡判定**，都不是流形样：alt_r1_a0.2（\(f\approx0.31/0.34\)，\(d_{\rm MM}\approx2.6\)）、BDG2pert0 β=0.14（\(f\approx0.29/0.28\)，\(d_{\rm MM}\approx2.7\)，score_d3=2.07 为全场最佳 d3 距离）、BDG2pert1 β=0.10（\(f\approx0.31/0.29\)）。它们是熵相被作用量轻微变形的结构，高度≈4.5、link fraction≈0.55–0.65，与三维校准（\(f=0.234\)、高度 6.5、link fraction 0.489）仍有系统差距。
-- **相图形状**：所有方向上 empty 支 \(f\) 随耦合增强单调上升（0.25→0.38），从不向流形样 \(f\approx0.1\) 移动；chain 支在强耦合停在 \(f=0.82\)–0.97 的近全序。BDG4 β≥0.06、LP1/LP2 β≥0.04、alt r≥2 强端都进入强滞后。**没有出现第一轮那种 \(f\approx0.14\)、\(d_{\rm MM}\approx3.6\) 的平衡稀疏区域**——抵消型系数奖励 \(N_2\)（正系数），把系统推向更密而不是更稀疏。
-- target-aware 与 target-blind 分开报：LP 方向是 target-aware 设计（用了 d=4 校准比例），其失败是 target-aware 路线的失败；target-blind 意义下，本阶段没有出现任何平衡的流形样盆地（连三维的也没有），最干净的平衡结构仍是熵相变形。
+- **74 parameter points, strict pass rate \(P_{64}\) equal to 0 everywhere** (under both d4 and d3 criteria). The best panel distance is score_d4≈2.82 (BDG2pert3 β=0.10, not equilibrated), far from the pass line 1.5; compare the best equilibrated point of Round 1's all-negative family, score=1.32.
+- **Only 3 points meet the equilibration criterion**, none manifoldlike: alt_r1_a0.2 (\(f\approx0.31/0.34\), \(d_{\rm MM}\approx2.6\)), BDG2pert0 β=0.14 (\(f\approx0.29/0.28\), \(d_{\rm MM}\approx2.7\), score_d3=2.07, the best d3 distance overall), BDG2pert1 β=0.10 (\(f\approx0.31/0.29\)). They are structures in which the entropy phase is slightly deformed by the action, height≈4.5, link fraction≈0.55–0.65, still systematically off the three-dimensional calibration (\(f=0.234\), height 6.5, link fraction 0.489).
+- **Shape of the phase diagram**: in every direction the empty-branch \(f\) rises monotonically as the coupling strengthens (0.25→0.38) and never moves toward the manifoldlike \(f\approx0.1\); at strong coupling the chain branch stays at near-total order, \(f=0.82\)–0.97. BDG4 β≥0.06, LP1/LP2 β≥0.04 and the strong end of alt r≥2 all enter strong hysteresis. **No equilibrated sparse region like Round 1's \(f\approx0.14\), \(d_{\rm MM}\approx3.6\) appears** — cancelling coefficients reward \(N_2\) (positive coefficient) and push the system denser rather than sparser.
+- target-aware and target-blind reported separately: the LP directions are target-aware designs (they used the d=4 calibration proportions), so their failure is a failure of the target-aware route; in the target-blind sense, this stage produced no equilibrated manifoldlike basin at all (not even a three-dimensional one), and the cleanest equilibrated structures remain deformations of the entropy phase.
 
-被排除的范围（N=64、自然标记测度、欧氏化系综内）：BDG2 方向 β∈[0.01,0.60]、BDG4 方向 β∈[0.003,0.20]、BDG 系数 ±30% 扰动邻域（β=0.025–0.14）、交替几何族 r∈[1,4]（a 使 \(|c_4|\) 最高约 1.6）、LP 设计方向 β∈[0.01,0.15] 及 BDG4–LP1 插值。未排除：β 进入 \(O(1)\) 且能平衡采样的区域（接受率在 β=0.2 已降到 0.27/0.00，单链不可达，需 PT 才能判定，见 §4 的代表点测量）、含 \(N_5+\) 的作用量、无标记测度。
+Excluded range (within N=64, naturally labelled measure, Euclideanized ensemble): BDG2 direction β∈[0.01,0.60], BDG4 direction β∈[0.003,0.20], BDG-coefficient ±30% perturbation neighbourhoods (β=0.025–0.14), alternating geometric family r∈[1,4] (a such that \(|c_4|\) is at most about 1.6), LP-designed directions β∈[0.01,0.15] and the BDG4–LP1 interpolation. Not excluded: the region where β enters \(O(1)\) and can be sampled in equilibrium (the acceptance rate has already fallen to 0.27/0.00 at β=0.2; unreachable by single chains, PT is needed to decide, see the representative-point measurements in §4), actions containing \(N_5+\), and the unlabelled measure.
 
-## 4. N=128 μ-umbrella PT 与 ΔF
+## 4. N=128 μ-umbrella PT and ΔF
 
-N=64 无流形候选，按纪律仍对三个代表点上 N=128 测自由能差：BDG4 β=0.04（\(c=(-0.04,0.36,-0.64,0.32)\)）、LP1 β=0.04（\(c=(-0.04,0.480,-1.0,0.541)\)）、BDG2pert0 β=0.14（N=64 平衡点，\(c=(-0.336,0.448,-0.336,0)\)）。方法同第二阶段：μ 梯子 \(-0.30\)…\(+0.05\)（步长 0.025，15 副本；后对 BDG4/LP1 加密 \(-0.18\)…0 步长 0.01 复核界面），empty/chain/mixed 初始化，分支 TI 积分 \(\Delta F(0)=\int_{\mu^*}^0(\langle R\rangle_{\rm dense}-\langle R\rangle_{\rm sparse})\,d\mu\)，支划分 \(f<0.25\) 为稀疏支（同第二阶段约定），阈值敏感性 0.15/0.20/0.30 一并算。
+With no manifold candidate at N=64, free-energy differences were still measured at N=128 for three representative points, as discipline requires: BDG4 β=0.04 (\(c=(-0.04,0.36,-0.64,0.32)\)), LP1 β=0.04 (\(c=(-0.04,0.480,-1.0,0.541)\)), BDG2pert0 β=0.14 (an N=64 equilibrated point, \(c=(-0.336,0.448,-0.336,0)\)). The method is as in Stage 2: μ ladder \(-0.30\)…\(+0.05\) (step 0.025, 15 replicas; later refined for BDG4/LP1 to \(-0.18\)…0 with step 0.01 to recheck the interface), empty/chain/mixed initializations, branch thermodynamic-integration \(\Delta F(0)=\int_{\mu^*}^0(\langle R\rangle_{\rm dense}-\langle R\rangle_{\rm sparse})\,d\mu\), branch split \(f<0.25\) for the sparse branch (the Stage 2 convention), with threshold sensitivities 0.15/0.20/0.30 also computed.
 
-诊断（如实报告）：同支内交换接受率 0.42–0.81，**支界面处 0.004–0.005，mixed 运行往返 0 次**（empty 运行往返 8–10 次但全程停在稀疏支，标签往返不等于跨支）；界面位置由 mixed 初始化的支分界定位，加密梯子给出两点 \(\mu^*\in[-0.09,-0.08]\)，取 \(-0.085\)，定位误差 \(\pm0.005\) 对应 \(\Delta F\) 误差约 \(\pm14\)（BDG4）/\(\pm26\)（LP1），另有分支 \(\langle R\rangle\) 估计噪声，合计 \(\pm30\) 量级。
+Diagnostics (reported as they are): swap acceptance within a branch is 0.42–0.81, **at the branch interface 0.004–0.005, and mixed runs make 0 round trips** (empty runs make 8–10 round trips but stay on the sparse branch throughout; label round trips are not branch crossings); the interface position is located from the branch boundary in the mixed initialization, the refined ladder giving \(\mu^*\in[-0.09,-0.08]\) for both points, taken as \(-0.085\), with a location error of \(\pm0.005\) corresponding to a \(\Delta F\) error of about \(\pm14\) (BDG4) / \(\pm26\) (LP1), plus branch \(\langle R\rangle\) estimation noise, for a total of order \(\pm30\).
 
-| 点 | \(\mu^*\) | \(\Delta F=F_{\rm sparse}-F_{\rm dense}\)（thr=0.25） | 稀疏支权重 | μ=0 稀疏支条件观测量（empty） | μ=0 致密支（mixed） | \(P_{128}\) |
+| Point | \(\mu^*\) | \(\Delta F=F_{\rm sparse}-F_{\rm dense}\) (thr=0.25) | Sparse-branch weight | μ=0 sparse-branch conditional observables (empty) | μ=0 dense branch (mixed) | \(P_{128}\) |
 |---|---:|---:|---:|---|---|---:|
 | BDG4 β=0.04 | −0.085 | \(\approx+290\pm30\) | \(\sim e^{-290}\) | f=0.240, d_MM=2.94, h=3.9, lf=0.84, score_d4=2.90 | f=0.67–0.73, d_MM≈1.5, h≈11–13 | 0 |
 | LP1 β=0.04 | −0.085 | \(\approx+429\pm30\) | \(\sim e^{-429}\) | f=0.248, d_MM=2.90, h=3.6, lf=0.78, score_d4=2.89 | f=0.90, d_MM=1.18, h=27.5 | 0 |
-| BDG2pert0 β=0.14 | ≈−0.10 | \(\approx+73\)…\(+165\)（阈值依赖） | \(\lesssim e^{-73}\) | （mixed μ=−0.125 处 f=0.206, h=4.0, lf=0.74） | f=0.46, d_MM=2.10, h=7.8 | 0 |
+| BDG2pert0 β=0.14 | ≈−0.10 | \(\approx+73\)…\(+165\) (threshold-dependent) | \(\lesssim e^{-73}\) | (mixed at μ=−0.125: f=0.206, h=4.0, lf=0.74) | f=0.46, d_MM=2.10, h=7.8 | 0 |
 
-阈值敏感性：thr=0.20 时 BDG4/LP1 的 \(\Delta F\) 更大（+435/+807，粗梯子 \(\mu^*\) 定位）；thr=0.15 时三点在全部 μ（含 \(-0.30\)）下 \(f<0.15\) 占比恒为 0，\(\mu^*\) 不存在——**流形样稀疏构型不是被自由能压输的，是在这个作用量族里根本不作为亚稳支出现**，强行用 μ 惩罚关系数也压不出来（μ=−0.30 时 empty 支 \(f\) 只降到 0.185–0.196，高度≈3.5，仍是熵型结构）。
+Threshold sensitivity: at thr=0.20 the BDG4/LP1 \(\Delta F\) values are larger (+435/+807, coarse-ladder \(\mu^*\) location); at thr=0.15 the fraction with \(f<0.15\) is identically 0 at all three points for all μ (including \(-0.30\)) and \(\mu^*\) does not exist — **manifoldlike sparse configurations do not lose on free energy; they simply do not appear as a metastable branch in this action family**, and forcibly penalizing the relation count with μ cannot squeeze them out either (at μ=−0.30 the empty-branch \(f\) falls only to 0.185–0.196, height≈3.5, still an entropy-type structure).
 
-与第二阶段对比：全负族在 N=64 有真平衡稀疏支、N=128 权重塌缩 \(\Delta F\approx+420\)；抵消型族连 N=64 的稀疏平衡支都没有，N=128 的 \(\Delta F\) 同样是数百量级且稀疏支本身非流形。两种失败机制不同：全负族输在 \(N^2\) 惩罚，抵消型族输在熵相与致密支的两面夹击、且正 \(c_2\) 把典型构型推密。
+Comparison with Stage 2: the all-negative family has a genuinely equilibrated sparse branch at N=64 whose weight collapses at N=128, \(\Delta F\approx+420\); the cancelling family does not even have an equilibrated sparse branch at N=64, its N=128 \(\Delta F\) is likewise of order hundreds, and its sparse branch is itself non-manifoldlike. The two failure mechanisms differ: the all-negative family loses to the \(N^2\) penalty, while the cancelling family loses to the entropy–dense pincer, with positive \(c_2\) pushing typical configurations denser.
 
-## 5. 判定更新
+## 5. Updated verdict
 
-- **H2（候选四维流形相）：不成立**（第三次，且覆盖了抵消型族）。
-- **H1（有限尺寸近四维候选）：不新增。** 本阶段没有任何 N=64 平衡近四维区域；第一轮的 H1 仍是全负族的有限尺寸现象，已被第二阶段定性。
-- **H3（非四维稳定相）：不新增。** 最佳平衡点 score_d3=2.07，未达到第一轮近三维盆地（距离 0.61）的干净程度；BDG4 理论上偏爱 d=3，但熵相挡在前面。
-- **H0（无稳定流形相）：进一步加强。** 现在覆盖：全负系数族（常数 c 与 \(c\propto1/N\)）、BDG2/BDG4 方向及 ±30% 扰动、交替几何族、矩抵消+竞争压制的 LP 设计方向。未排除的仍是：\(\beta=O(1)\) 强耦合区的平衡判定（采样不可达而非已排除）、含 \(N_5+\) 或非区间丰度的作用量（如非局域 BDG 变体）、无标记测度、洛伦兹动力学。欧氏化、自然标记测度下的结论不外推。
+- **H2 (candidate four-dimensional manifold phase): does not hold** (for the third time, now covering the cancelling family).
+- **H1 (finite-size near-four-dimensional candidate): nothing new.** This stage has no equilibrated near-four-dimensional region at N=64; Round 1's H1 remains a finite-size phenomenon of the all-negative family, already characterized in Stage 2.
+- **H3 (non-four-dimensional stable phase): nothing new.** The best equilibrated point has score_d3=2.07, not approaching the cleanliness of Round 1's near-three-dimensional basin (distance 0.61); BDG4 in theory prefers d=3, but the entropy phase blocks the way.
+- **H0 (no stable manifold phase): further strengthened.** It now covers: the all-negative coefficient family (constant c and \(c\propto1/N\)), the BDG2/BDG4 directions and their ±30% perturbations, the alternating geometric family, and the LP-designed moment-cancelling + competition-suppressing directions. Still not excluded: equilibration verdicts in the \(\beta=O(1)\) strong-coupling region (sampling-inaccessible rather than excluded), actions containing \(N_5+\) or non-interval-abundance terms (e.g. nonlocal BDG variants), the unlabelled measure, and Lorentzian dynamics. Conclusions under Euclideanization and the naturally labelled measure are not extrapolated.
 
-## 6. 下一步（按性价比排序）
+## 6. Next steps (ranked by cost-effectiveness)
 
-1. **若继续筛，换作用量结构而非系数**：含 \(N_5+\) 的长区间项、或显式惩罚高度/宽度等非区间观测量；纯 \(N_1\)…\(N_4\) 线性组合的已探索子空间（全负、交替、抵消设计）三轮下来无一给出流形典型相。
-2. **\(\beta=O(1)\) 区的 PT 判定**：理论粗估熵相在 BDG4 β≳1 被压过，但 chain 的 \(O(N)\) 优势预判接管；用 μ-PT 在 β=0.5–1.5 测 \(\Delta F\) 可关闭这一角，成本约一个 N=128 PT 点的量级，预期结果为负。
-3. **测度敏感性**：无标记同构类测度下 KR 熵优势大幅削弱，是文献中流形相讨论的另一条路线；实现成本高于前两项。
-4. N=256 在找到候选前不值得跑（同前两轮结论）。
+1. **If screening continues, change the action structure rather than the coefficients**: long-interval terms containing \(N_5+\), or explicit penalties on non-interval observables such as height/width; in the explored subspace of pure \(N_1\)…\(N_4\) linear combinations (all-negative, alternating, cancelling-designed), three rounds have produced no manifold typical phase.
+2. **A PT verdict in the \(\beta=O(1)\) region**: rough theory estimates put the entropy phase being overcome at BDG4 β≳1, but the chain's \(O(N)\) advantage is predicted to take over; measuring \(\Delta F\) with μ-PT at β=0.5–1.5 would close this corner at a cost of about one N=128 PT point, with a negative result expected.
+3. **Measure sensitivity**: under the unlabelled isomorphism-class measure the KR entropy advantage is greatly weakened, another route in the literature's manifold-phase discussion; its implementation cost is higher than the first two items.
+4. N=256 is not worth running before a candidate is found (as concluded in the first two rounds).
 
-**总评：** 抵消型作用量解决了第二阶段指出的 \(N^2\) 惩罚问题，但问题随即换成熵与致密支的夹击，且正系数把典型构型推向更密——流形样构型在这个族里连亚稳支都不构成。aily 的筛选思路至此已把 \(N_1\)…\(N_4\) 线性作用量的主要子空间筛过一遍：能定位流形样区域（全负族），能测出其有限尺寸本质（PT），也能排除抵消型族（本阶段）。再往下是换作用量结构或换测度的问题。
+**Overall assessment:** cancelling actions solve the \(N^2\)-penalty problem identified in Stage 2, but the problem immediately becomes the entropy–dense pincer, and the positive coefficients push typical configurations denser — manifoldlike configurations do not even form a metastable branch in this family. aily's screening idea has now screened the main subspace of \(N_1\)…\(N_4\) linear actions once over: it can localize manifoldlike regions (all-negative family), measure their finite-size nature (PT), and exclude the cancelling family (this stage). Beyond this point the question becomes one of changing the action structure or the measure.
