@@ -5,6 +5,10 @@ Alternating geometric c_k = -(-r)^(k-1): c=(-1, r, -r^2, r^3).
 Entropy density of labelled posets ~ (ln2/4) N^2 = 0.173 N^2 (KR-dominated),
 so a branch wins at N^2 scale iff S/N^2 + s_branch is maximal; manifold
 branch entropy/N^2 -> 0, KR branch s~0.173."""
+
+if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
+    print(__doc__)
+    raise SystemExit(0)
 import json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))

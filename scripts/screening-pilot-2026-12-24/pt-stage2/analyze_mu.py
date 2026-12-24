@@ -10,6 +10,10 @@ DeltaF(0) = integral_{mu*}^0 (<R>_dense - <R>_sparse) dmu
 using branch-restricted R means pooled over inits (metastable branch samples).
 Error dominated by mu* location: dDeltaF ~ (<R>_de-<R>_sp) * dmu*.
 """
+
+if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
+    print(__doc__)
+    raise SystemExit(0)
 import csv, json, math, os, sys
 import numpy as np
 

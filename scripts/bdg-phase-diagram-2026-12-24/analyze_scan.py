@@ -1,12 +1,25 @@
 #!/usr/bin/env python3
 """Phase classification + fluctuation observables from scan series."""
+
+if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
+    print(__doc__)
+    raise SystemExit(0)
 import csv, glob, json, os
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCAN = os.path.join(HERE, "data", "scan")
 
 def classify(f, h, lf, dint_defined):
-    """Branch-level phase label from panel observables."""
+    """Branch-level phase label (coarse branch naming only).
+
+    NOTE: this is NOT the manuscript's manifoldlikeness panel
+    (d_int + height + link fraction, finite d_int mandatory, d_mid
+    held out). It only names the two metastable branches for the
+    phase-diagram table, using f and height, which separate the
+    branches cleanly; lf and dint_defined are recorded in the output
+    rows for inspection but intentionally not used here, so branch
+    labels cannot be mistaken for a manifoldlikeness verdict.
+    """
     if f >= 0.55 and h >= 8:
         return "dense/layered"
     if h <= 3.2 and f < 0.40:

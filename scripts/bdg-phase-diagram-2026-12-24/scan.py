@@ -10,8 +10,22 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCR = os.path.expanduser("~/workspace/goals/goal/hidden_files/screening-pilot-2026-12-24")
-EST = os.path.expanduser("~/workspace/goals/goal/hidden_files/dimension-estimators-2026-12-24")
+def _repo_root():
+    """Locate the repository root (dir containing scripts/ and summary/)."""
+    d = HERE
+    for _ in range(6):
+        if os.path.isdir(os.path.join(d, "scripts")) and os.path.isdir(os.path.join(d, "summary")):
+            return d
+        d = os.path.dirname(d)
+    return HERE
+
+REPO = _repo_root()
+SCR = os.environ.get(
+    "SCREENING_PILOT_DIR",
+    os.path.join(REPO, "scripts", "screening-pilot-2026-12-24"))
+EST = os.environ.get(
+    "DIMENSION_ESTIMATORS_DIR",
+    os.path.join(REPO, "scripts", "dimension-estimators-2026-12-24"))
 sys.path.insert(0, SCR); sys.path.insert(0, EST)
 from pilot import observables, parse_snapshots  # noqa
 from estimators import spectral_features, midpoint_dim  # noqa
@@ -54,7 +68,25 @@ def run_point(args):
     tag = f"{direction}_b{beta:g}_N{N}"
     jpath = os.path.join(DATA, tag + ".json")
     if os.path.exists(jpath):
-        return tag, "cached"
+        # Validate cached result against requested parameters/seeds;
+        # never silently reuse a stale cache.
+        try:
+            old = json.load(open(jpath))
+            exp_seeds = {init: seed0 + N * 100 + int(beta * 1000)
+                         + (0 if direction == "BDG2" else 500000)
+                         for init, seed0 in [("empty", 71000), ("chain", 72000)]}
+            ok = (old.get("direction") == direction and old.get("beta") == beta
+                  and old.get("N") == N
+                  and old.get("c") == [beta * x for x in DIRS[direction]]
+                  and all(old.get("inits", {}).get(k, {}).get("seed") == v
+                          for k, v in exp_seeds.items()))
+        except Exception:
+            ok = False
+        if ok:
+            return tag, "cached"
+        raise RuntimeError(
+            f"cache {jpath} does not match requested parameters/seeds; "
+            "delete it to rerun (refusing to reuse stale results)")
     c = [beta * x for x in DIRS[direction]]
     proposals, burnin = PROP[N]
     exe = os.path.join(SCR, "sampler64" if N <= 64 else "sampler128")
@@ -95,9 +127,16 @@ def run_point(args):
                  f"acc {e['acceptance']:.2f}/{ch['acceptance']:.2f} eq={int(res['equilibrated'])}")
 
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(
+        description="BDG phase-diagram scan (90 points; resume-safe, "
+                    "cached points are parameter/seed-validated).")
+    ap.add_argument("--workers", type=int, default=4,
+                    help="parallel worker processes (default 4)")
+    args = ap.parse_args()
     jobs = [(d, b, N) for d in DIRS for b in GRIDS[d] for N in (64, 96, 128)]
     print(f"{len(jobs)} points", flush=True)
-    with ProcessPoolExecutor(max_workers=4) as ex:
+    with ProcessPoolExecutor(max_workers=args.workers) as ex:
         futs = {ex.submit(run_point, j): j for j in jobs}
         for fut in as_completed(futs):
             tag, msg = fut.result()

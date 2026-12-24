@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Phase-diagram figures: f(beta) branches + DeltaF(beta) zero crossing."""
+
+if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
+    print(__doc__)
+    raise SystemExit(0)
 import json, os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.expanduser("~/workspace/goals/goal/files")
+OUT = os.environ.get("FIGURE_OUT_DIR", HERE)
 rows = json.load(open(os.path.join(HERE, "data", "scan_summary.json")))
 
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)

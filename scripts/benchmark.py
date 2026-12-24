@@ -3,6 +3,10 @@
 Calibration/test split: thresholds & panel calibration from calib half of
 sprinkle_d4 only; test half + all fake ensembles used only for evaluation.
 """
+
+if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
+    print(__doc__)
+    raise SystemExit(0)
 import json, math, os, itertools, time
 import numpy as np
 from estimators import (observables, sprinkling, layered, kr_bipartite,
@@ -11,7 +15,23 @@ from estimators import (observables, sprinkling, layered, kr_bipartite,
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data"); os.makedirs(DATA, exist_ok=True)
-SCR = os.path.expanduser("~/workspace/goals/goal/hidden_files/screening-pilot-2026-12-24")
+def _repo_root():
+    """Locate the repository root (dir containing scripts/ and summary/)."""
+    d = HERE
+    for _ in range(6):
+        if os.path.isdir(os.path.join(d, "scripts")) and os.path.isdir(os.path.join(d, "summary")):
+            return d
+        d = os.path.dirname(d)
+    return HERE
+
+REPO = _repo_root()
+SCR = os.environ.get(
+    "SCREENING_PILOT_DIR",
+    os.path.join(REPO, "scripts", "screening-pilot-2026-12-24"))
+# Conditional-ensemble snapshots (~375 MB raw) are not in git; point
+# CONDITIONAL_SNAP at a regenerated snapshot to include that ensemble.
+COND_SNAP = os.environ.get("CONDITIONAL_SNAP", os.path.join(
+    SCR, "conditional-stage4", "data", "win_W1_n128_sprinkle.snap"))
 rng = np.random.default_rng(20261224)
 
 def features(A):
@@ -39,8 +59,11 @@ def build_ensembles(N=128, reps=48):
     ens["layered_K8"] = [jittered_layered(N, 8, rng) for _ in range(reps)]
     ens["chain"] = [np.triu(np.ones((N, N), bool), 1)]
     # conditional ensemble snapshots (stage 4, W1 window, sprinkle init -> KR)
-    p = os.path.join(SCR, "conditional-stage4/data/win_W1_n128_sprinkle.snap")
-    snaps = parse_snapshots(p, 128)
+    snaps = parse_snapshots(COND_SNAP, 128)
+    if not snaps:
+        print(f"WARNING: conditional snapshot {COND_SNAP} missing/empty; "
+              "conditional_f09 ensemble omitted (raw snapshots not in git; "
+              "set CONDITIONAL_SNAP to a regenerated file)")
     if snaps:
         idx = np.linspace(0, len(snaps) - 1, min(reps, len(snaps))).astype(int)
         ens["conditional_f09"] = [snaps[i] for i in idx]

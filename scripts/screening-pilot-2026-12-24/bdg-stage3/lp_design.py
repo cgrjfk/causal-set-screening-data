@@ -6,6 +6,10 @@ v4 = Nk/N^2 ratios of d4 sprinkling at N=512, competitor suppression
 c.p_e<=0 for non-d4 ensembles at N=256. Objectives explored:
  (i) max sum c (chain S/N proxy, want manifold-chain gap)
  (ii) max S_manifold/N at N=128 minus sum c."""
+
+if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
+    print(__doc__)
+    raise SystemExit(0)
 import json, os
 import numpy as np
 from scipy.optimize import linprog

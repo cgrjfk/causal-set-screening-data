@@ -3,6 +3,10 @@
 The coarse scan was stopped after all landmark points and 63/83 total points
 because of CPU throttling; remaining points were redundant random directions.
 """
+
+if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
+    print(__doc__)
+    raise SystemExit(0)
 import csv, json, os
 import numpy as np
 import pilot

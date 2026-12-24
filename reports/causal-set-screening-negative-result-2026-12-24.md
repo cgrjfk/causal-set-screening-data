@@ -1,5 +1,9 @@
 # 筛选动力学找四维流形相：一个负结果
 
+> ⚠️ **更正警告 / CORRECTION — μ-umbrella ΔF 数值已撤回，请勿定量引用。**
+> 本报告中的 μ-umbrella 占据率法自由能差 \(\Delta F\) 数值已被后续运行证伪：同一参数下短跑/长跑给出符号不稳定的结果（界面被初始化奇偶钉住、不迁移）。这些数值仅保留作审计轨迹，**只能作定性指示，不可定量引用**。定性结论（无稳定流形相、稀疏支权重随 \(N\) 塌缩）不依赖这些数值，依据是：双初始化滞回、亚稳分支结构、严格筛选通过率为零、条件系综典型构型为 KR 熵结构、以及 \(N^2\) 惩罚/熵—致密夹击机制。详见综合报告文末更正注与论文 §6。
+> **EN:** The μ-umbrella \(\Delta F\) values in this report are **superseded**: the occupancy method was falsified by later runs (sign instability at fixed parameters; the interface is pinned by initialization parity). They are retained only as an audit trail and **must not be cited quantitatively** — qualitative indication only. The qualitative conclusions rest on hysteresis, metastable-branch structure, zero strict pass rates, the KR conditional-ensemble structure, and the \(N^2\)-penalty / entropy–dense-pincer mechanisms. See the correction note in the synthesis report and §6 of the manuscript.
+
 ## 因果集广义作用量族四轮筛选的综合报告
 
 **日期：** 2026-12-24
@@ -195,7 +199,7 @@ P_N(c)=\Pr_{C\sim\pi_{N,c}}[\,C\text{ 通过多观测量流形样筛选}\,]
 
 ## 7. 数据与代码位置索引
 
-全部材料在 `~/workspace/goals/goal/` 下；采样与分析代码为本项目独立实现，未使用任何克隆仓库内容；未改主论文与游戏，未提交/推送，未联系任何人。
+全部材料原在内部工作目录（historical internal path）下，现公开于本仓库 scripts/、summary/、reports/；采样与分析代码为本项目独立实现，未使用任何克隆仓库内容；未改主论文与游戏，未提交/推送，未联系任何人。
 
 | 材料 | 位置 |
 |---|---|
@@ -205,10 +209,10 @@ P_N(c)=\Pr_{C\sim\pi_{N,c}}[\,C\text{ 通过多观测量流形样筛选}\,]
 | 第三阶段 BDG 抵消型报告 | `files/causal-set-screening-bdg-report-2026-12-24.md` |
 | 第四阶段条件系综报告 | `files/causal-set-screening-conditional-report-2026-12-24.md` |
 | 本综合报告 | `files/causal-set-screening-negative-result-2026-12-24.md` |
-| 第一轮代码/数据（约 55 MB） | `hidden_files/screening-pilot-2026-12-24/`（`screen_sampler.c`、`pilot.py`、`data/`） |
-| 第二阶段代码/数据（约 6 MB） | `hidden_files/screening-pilot-2026-12-24/pt-stage2/`（`pt_sampler.c`、`analyze_pt.py`、`analyze_mu.py`） |
-| 第三阶段代码/数据（约 30 MB） | `hidden_files/screening-pilot-2026-12-24/bdg-stage3/`（`theory.py`、`lp_design.py`、`scan3.py`、`analyze_mu3.py`） |
-| 第四阶段代码/数据（约 190 MB） | `hidden_files/screening-pilot-2026-12-24/conditional-stage4/`（`PREREGISTERED_CRITERIA.md`、`pt_sampler_cond.c`、`analyze_cond.py`） |
+| 第一轮代码/数据（约 55 MB） | `<historical internal path>/hidden_files/screening-pilot-2026-12-24/`（`screen_sampler.c`、`pilot.py`、`data/`） |
+| 第二阶段代码/数据（约 6 MB） | `<historical internal path>/hidden_files/screening-pilot-2026-12-24/pt-stage2/`（`pt_sampler.c`、`analyze_pt.py`、`analyze_mu.py`） |
+| 第三阶段代码/数据（约 30 MB） | `<historical internal path>/hidden_files/screening-pilot-2026-12-24/bdg-stage3/`（`theory.py`、`lp_design.py`、`scan3.py`、`analyze_mu3.py`） |
+| 第四阶段代码/数据（约 190 MB） | `<historical internal path>/hidden_files/screening-pilot-2026-12-24/conditional-stage4/`（`PREREGISTERED_CRITERIA.md`、`pt_sampler_cond.c`、`analyze_cond.py`） |
 
 数字一致性说明：各轮校准集为独立采样，四维 sprinkling 校准量在轮间有小差异（如 \(N=128\) 高度 5.0 vs 5.1、link fraction 0.660 vs 0.651），本文引用时保留各轮原值；BDG4 在 d=4 上的 \(S/N\approx-0.44\)（\(N\) 扫描均值）与 LP 对比中的 \(-0.46\)（\(N=128\) 估算）为同一量的不同估计。所有差异远小于结论量级，不影响判定。
 

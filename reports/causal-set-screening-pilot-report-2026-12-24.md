@@ -10,7 +10,7 @@ We scan generalized interval-abundance actions $S=\sum c_kN_k$ at $N=64$ with an
 **想法来源：** aily；**执行：** Nyx
 **状态：** pilot 已跑完第一轮；结论为**未找到稳定的四维流形相**，但找到一个 N=64 平衡的近四维（d≈3.5）候选区域和一个平衡的近三维区域，N=128 复核被强滞后/未平衡挡住。
 
-原始数据、脚本与日志：`~/workspace/goals/goal/hidden_files/screening-pilot-2026-12-24/`（`screen_sampler.c`、`pilot.py`、`reconstruct_scan.py`、`data/`，约 55 MB）。未使用该目录下克隆仓库的任何内容；采样器与分析代码均为本次独立实现。未改动主论文、游戏，未提交/推送/联系任何人。
+原始数据、脚本与日志：`<historical internal path>/hidden_files/screening-pilot-2026-12-24/`（`screen_sampler.c`、`pilot.py`、`reconstruct_scan.py`、`data/`，约 55 MB）。未使用该目录下克隆仓库的任何内容；采样器与分析代码均为本次独立实现。未改动主论文、游戏，未提交/推送/联系任何人。
 
 ---
 

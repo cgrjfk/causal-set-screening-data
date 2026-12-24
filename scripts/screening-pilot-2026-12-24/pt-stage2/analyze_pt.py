@@ -2,6 +2,10 @@
 """Stage-2 PT analysis: equilibration diagnostics, MBAR/TI free energies,
 branch weights (sparse f<threshold vs dense), target-replica observables
 and strict pass rates P_N. Independent implementation for this pilot."""
+
+if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
+    print(__doc__)
+    raise SystemExit(0)
 import csv, json, math, os, sys
 import numpy as np
 

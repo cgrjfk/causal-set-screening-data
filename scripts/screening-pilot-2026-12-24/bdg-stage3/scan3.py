@@ -128,7 +128,11 @@ def points_B():
     return pts
 
 if __name__ == "__main__":
-    which = sys.argv[1] if len(sys.argv) > 1 else "A"
+    import argparse
+    ap = argparse.ArgumentParser(description="Stage 3 BDG-style scan.")
+    ap.add_argument("which", nargs="?", default="A",
+                    help="scan subset selector (default A)")
+    which = ap.parse_args().which
     if which == "A":
         stage(points_A(), "scanA")
     elif which == "B":

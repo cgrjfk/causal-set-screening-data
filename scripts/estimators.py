@@ -5,8 +5,13 @@ Reuses pilot.py observables/sprinkling (independent screening implementation).
 import os, sys, math
 import numpy as np
 
-PILOT_DIR = os.path.expanduser(
-    "~/workspace/goals/goal/hidden_files/screening-pilot-2026-12-24")
+HERE = os.path.dirname(os.path.abspath(__file__))
+# pilot.py lives beside this file (top-level copy) or in the dated
+# screening-pilot subdirectory; SCREENING_PILOT_DIR overrides.
+PILOT_DIR = os.environ.get("SCREENING_PILOT_DIR", HERE)
+if not os.path.exists(os.path.join(PILOT_DIR, "pilot.py")):
+    PILOT_DIR = os.path.join(os.path.dirname(HERE),
+                             "screening-pilot-2026-12-24")
 sys.path.insert(0, PILOT_DIR)
 from pilot import observables, sprinkling, layered, kr_bipartite, random_dag, d_mm, parse_snapshots  # noqa
 

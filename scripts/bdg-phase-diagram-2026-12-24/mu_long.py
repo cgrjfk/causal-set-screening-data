@@ -8,7 +8,19 @@ import csv, json, os, subprocess
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCR = os.path.expanduser("~/workspace/goals/goal/hidden_files/screening-pilot-2026-12-24")
+def _repo_root():
+    """Locate the repository root (dir containing scripts/ and summary/)."""
+    d = HERE
+    for _ in range(6):
+        if os.path.isdir(os.path.join(d, "scripts")) and os.path.isdir(os.path.join(d, "summary")):
+            return d
+        d = os.path.dirname(d)
+    return HERE
+
+REPO = _repo_root()
+SCR = os.environ.get(
+    "SCREENING_PILOT_DIR",
+    os.path.join(REPO, "scripts", "screening-pilot-2026-12-24"))
 PT = os.path.join(SCR, "pt-stage2", "pt128mu")
 DATA = os.path.join(HERE, "data", "mu_long"); os.makedirs(DATA, exist_ok=True)
 DIRS = {"BDG2": (-2.0, 4.0, -2.0, 0.0), "BDG4": (-1.0, 9.0, -16.0, 8.0)}
@@ -21,10 +33,24 @@ def run_one(args):
     direction, beta, N = args
     tag = f"{direction}_b{beta:g}_N{N}_mixed"
     out_csv = os.path.join(DATA, tag + ".csv")
-    if os.path.exists(out_csv) and sum(1 for _ in open(out_csv)) >= 601:
-        return tag, "cached"
     c = [beta * x for x in DIRS[direction]]
     seed = 91000 + N * 10 + int(beta * 100) + (0 if direction == "BDG2" else 500000)
+    meta = dict(direction=direction, beta=beta, N=N, c=c, seed=seed,
+                mus=MUS, sweeps=3000)
+    if os.path.exists(out_csv) and sum(1 for _ in open(out_csv)) >= 601:
+        # Validate cache against parameters/seed via sidecar meta;
+        # never silently reuse a stale cache.
+        try:
+            ok = json.load(open(out_csv + ".meta.json")) == meta
+        except Exception:
+            ok = False
+        if ok:
+            return tag, "cached"
+        if os.environ.get("SCREENING_FORCE_RERUN") != "1":
+            raise RuntimeError(
+                f"cache {out_csv} has no matching parameter/seed meta; "
+                "delete it or set SCREENING_FORCE_RERUN=1 to overwrite "
+                "(refusing to reuse stale results)")
     cmd = [PT, "--n", str(N), "--c1", repr(c[0]), "--c2", repr(c[1]),
            "--c3", repr(c[2]), "--c4", repr(c[3]),
            "--lambdas", ",".join(["1"] * len(MUS)),
@@ -35,6 +61,8 @@ def run_one(args):
            "--out", out_csv]
     r = subprocess.run(cmd, capture_output=True, text=True)
     open(os.path.join(DATA, tag + ".log"), "w").write(r.stderr)
+    if r.returncode == 0:
+        json.dump(meta, open(out_csv + ".meta.json", "w"))
     if r.returncode != 0:
         raise RuntimeError(f"{tag}: {r.stderr}")
     return tag, r.stderr.strip().splitlines()[0]
@@ -90,6 +118,10 @@ def analyze(direction, beta, N):
     return out
 
 if __name__ == "__main__":
+    import argparse
+    argparse.ArgumentParser(
+        description="Long mixed-init mu-umbrella runs at fixed points "
+                    "(method superseded; see README correction).").parse_args()
     with ProcessPoolExecutor(max_workers=4) as ex:
         futs = {ex.submit(run_one, p): p for p in POINTS}
         for fut in as_completed(futs):

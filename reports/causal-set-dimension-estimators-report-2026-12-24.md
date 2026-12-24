@@ -4,7 +4,7 @@
 **想法来源：** aily；**执行：** Nyx
 **状态：** 完成。**核心结果：朴素谱维度（link 图随机游走）在因果集上校准失败——没有平台、峰值对维度非单调；它作为判别特征能给旧面板补一点真阳性，但不构成维度估计器。最抗造假的单估计器是区间维度 \(d_{\rm int}\) 与高度/link fraction；旧面板对硬假四维的识破率已是 100%（AUC=1.0），推荐最小面板为 \(d_{\rm int}\)+高度+link fraction。**
 
-数据/脚本：`~/workspace/goals/goal/hidden_files/dimension-estimators-2026-12-24/`（`estimators.py`、`benchmark.py`、`data/benchmark_results.json`）。未使用克隆仓库 `repo/` 的任何内容；未改主论文/游戏，未提交/推送/联系任何人。
+数据/脚本：`<historical internal path>/hidden_files/dimension-estimators-2026-12-24/`（`estimators.py`、`benchmark.py`、`data/benchmark_results.json`）。未使用克隆仓库 `repo/` 的任何内容；未改主论文/游戏，未提交/推送/联系任何人。
 
 ---
 

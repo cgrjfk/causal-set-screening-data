@@ -1,5 +1,9 @@
 # 因果集筛选动力学第三阶段：BDG 式抵消型作用量族再筛
 
+> ⚠️ **更正警告 / CORRECTION — μ-umbrella ΔF 数值已撤回，请勿定量引用。**
+> 本报告中的 μ-umbrella 占据率法自由能差 \(\Delta F\) 数值已被后续运行证伪：同一参数下短跑/长跑给出符号不稳定的结果（界面被初始化奇偶钉住、不迁移）。这些数值仅保留作审计轨迹，**只能作定性指示，不可定量引用**。定性结论（无稳定流形相、稀疏支权重随 \(N\) 塌缩）不依赖这些数值，依据是：双初始化滞回、亚稳分支结构、严格筛选通过率为零、条件系综典型构型为 KR 熵结构、以及 \(N^2\) 惩罚/熵—致密夹击机制。详见综合报告文末更正注与论文 §6。
+> **EN:** The μ-umbrella \(\Delta F\) values in this report are **superseded**: the occupancy method was falsified by later runs (sign instability at fixed parameters; the interface is pinned by initialization parity). They are retained only as an audit trail and **must not be cited quantitatively** — qualitative indication only. The qualitative conclusions rest on hysteresis, metastable-branch structure, zero strict pass rates, the KR conditional-ensemble structure, and the \(N^2\)-penalty / entropy–dense-pincer mechanisms. See the correction note in the synthesis report and §6 of the manuscript.
+
 ## BDG-Style Cancelling Action Family (Stage 3)
 
 ## English Abstract
@@ -10,7 +14,7 @@ We screen Benincasa-Dowker-Glaser-style alternating-sign actions, perturbations,
 **想法来源：** aily；**执行：** Nyx
 **状态：** 第三阶段完成。**核心结果：抵消型系数确实避开了第二阶段的 \(N^2\) 惩罚机制，但没有换来流形相——对手换成了熵相与致密支。** N=64 共扫 74 个参数点，严格筛选通过率全部为 0，仅 3 个点双初始化平衡且都不是流形样；N=128 对代表点做 μ-umbrella PT，稀疏支（\(f<0.25\)）相对致密支的自由能差 \(\Delta F\approx+290\)（BDG4 β=0.04）/ \(+429\)（LP 设计方向 β=0.04），且稀疏支本身是熵型结构（\(f\approx0.24\)、\(d_{\rm MM}\approx2.9\)），不是四维流形样。即使 μ 惩罚强到 \(-0.30\)，\(f<0.15\) 的构型占比仍为 0。
 
-数据/脚本：`~/workspace/goals/goal/hidden_files/screening-pilot-2026-12-24/bdg-stage3/`（`theory.py`、`lp_design.py`、`scan3.py`、`run_mu3.sh`、`analyze_mu3.py`、`data/` 约 30 MB）。未使用克隆仓库 `repo/` 的任何内容；未改主论文/游戏，未提交/推送/联系任何人。
+数据/脚本：`<historical internal path>/hidden_files/screening-pilot-2026-12-24/bdg-stage3/`（`theory.py`、`lp_design.py`、`scan3.py`、`run_mu3.sh`、`analyze_mu3.py`、`data/` 约 30 MB）。未使用克隆仓库 `repo/` 的任何内容；未改主论文/游戏，未提交/推送/联系任何人。
 
 ---
 

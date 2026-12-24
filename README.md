@@ -31,22 +31,48 @@ structure (0/9600 snapshots pass strict screening at $N=64$–$128$).
 
 ## Reproducing
 
-Requirements: a C compiler and Python 3 with NumPy.
+Requirements: a C compiler and Python 3 with NumPy (plus Matplotlib for
+`figures.py` and SciPy for `bdg-stage3/lp_design.py` only).
+
+The drivers execute sampler binaries named `sampler64` / `sampler128`
+next to `pilot.py`; build them from the same source with the matching
+compile-time caps:
 
 ```sh
-# build the sampler (example)
-cc -O2 -o screen_sampler scripts/screen_sampler.c -lm
-# pilot scan / benchmark / phase diagram drivers
+cd scripts/screening-pilot-2026-12-24
+cc -O2 -DMAXN=64  -DWORDS=1 -o sampler64  screen_sampler.c -lm
+cc -O2 -DMAXN=128 -DWORDS=2 -o sampler128 screen_sampler.c -lm
+# PT sampler used by the mu-umbrella drivers (method superseded, see below)
+cc -O2 -o pt-stage2/pt128mu pt-stage2/pt_sampler.c -lm
+cd ../../..
+# minimal smoke test (small N, seconds)
+scripts/screening-pilot-2026-12-24/sampler64 --n 16 --c1 -1 --c2 -0.2 \
+  --c3 0.2 --c4 -0.2 --seed 1 --proposals 20000 --burnin 5000 \
+  --record-every 1000 --init empty --out /tmp/smoke.csv
+# drivers (all support --help; --help never starts a scan)
 python3 scripts/pilot.py --help
 python3 scripts/benchmark.py
 python3 scripts/scan.py --help
 ```
 
+Paths are repository-relative (override with `SCREENING_PILOT_DIR`,
+`DIMENSION_ESTIMATORS_DIR`, `CONDITIONAL_SNAP`, `FIGURE_OUT_DIR`).
+Cached scan/mu results are validated against the requested
+parameters/seeds (sidecar `.meta.json` for mu runs); a mismatch aborts
+instead of silently reusing stale results (set
+`SCREENING_FORCE_RERUN=1` to overwrite mu caches deliberately).
+Note: `analyze_scan.py`'s `classify()` only names the two metastable
+branches (from `f` and height); it is not the manuscript's
+manifoldlikeness panel — see the docstring there.
+
 Random seeds are fixed constants in the drivers (recorded in the summary
 tables where applicable), so reruns with the recorded parameters reproduce
 the summary statistics up to Monte Carlo error. Raw configuration snapshots
 and logs (~375 MB) are not in git history; they can be regenerated from the
-scripts with the recorded parameters, or provided on request.
+scripts with the recorded parameters, or provided on request. In
+particular the benchmark's `conditional_f09` ensemble needs a regenerated
+conditional snapshot (`CONDITIONAL_SNAP=...`); without it the benchmark
+prints a warning and omits that ensemble.
 
 ## Important correction
 

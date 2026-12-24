@@ -6,6 +6,10 @@ DeltaF(0)=int_{mu*}^0 (<R>_dense-<R>_sparse) dmu, mu* from pooled
 occupancy crossing 1/2; if no crossing, report occupancy bounds instead.
 Also per-mu f/R, conditional sparse (f<0.15) observables from records,
 and mu=0 snapshot panel + strict P_N."""
+
+if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
+    print(__doc__)
+    raise SystemExit(0)
 import csv, json, math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); PARENT = os.path.dirname(HERE)

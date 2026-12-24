@@ -1,5 +1,9 @@
 # 因果集筛选动力学第二阶段：Parallel Tempering 测自由能差与 P_N 标度
 
+> ⚠️ **更正警告 / CORRECTION — μ-umbrella ΔF 数值已撤回，请勿定量引用。**
+> 本报告中的 μ-umbrella 占据率法自由能差 \(\Delta F\) 数值已被后续运行证伪：同一参数下短跑/长跑给出符号不稳定的结果（界面被初始化奇偶钉住、不迁移）。这些数值仅保留作审计轨迹，**只能作定性指示，不可定量引用**。定性结论（无稳定流形相、稀疏支权重随 \(N\) 塌缩）不依赖这些数值，依据是：双初始化滞回、亚稳分支结构、严格筛选通过率为零、条件系综典型构型为 KR 熵结构、以及 \(N^2\) 惩罚/熵—致密夹击机制。详见综合报告文末更正注与论文 §6。
+> **EN:** The μ-umbrella \(\Delta F\) values in this report are **superseded**: the occupancy method was falsified by later runs (sign instability at fixed parameters; the interface is pinned by initialization parity). They are retained only as an audit trail and **must not be cited quantitatively** — qualitative indication only. The qualitative conclusions rest on hysteresis, metastable-branch structure, zero strict pass rates, the KR conditional-ensemble structure, and the \(N^2\)-penalty / entropy–dense-pincer mechanisms. See the correction note in the synthesis report and §6 of the manuscript.
+
 ## Parallel Tempering and Branch Weights (Stage 2)
 
 ## English Abstract
@@ -10,7 +14,7 @@ Parallel-tempering and umbrella runs indicate that the sparse manifoldlike branc
 **想法来源：** aily；**执行：** Nyx
 **状态：** 第二阶段完成。**核心结果：稀疏流形样支的权重随 N 塌缩。** N=64 时稀疏支自由能低于致密支约 39（近四维方向）；N=128 时稀疏支自由能高于致密支约 420（近四维）/约 450（近三维），平衡典型构型是致密层状结构，严格筛选通过率 \(P_N\approx0\)。系数按 \(c\propto1/N\) 缩放（N=128 取 c/2）仍不够，致密支仍以 \(\Delta F\approx+40\)–\(55\) 占优。
 
-数据/脚本：`~/workspace/goals/goal/hidden_files/screening-pilot-2026-12-24/pt-stage2/`（`pt_sampler.c`、`analyze_pt.py`、`analyze_mu.py`、`run_formal.sh`、`run_mu.sh`、`run_mu2.sh`、`data/` 约 6 MB）。未使用克隆仓库 `repo/` 的任何内容；未改主论文/游戏，未提交/推送/联系任何人。
+数据/脚本：`<historical internal path>/hidden_files/screening-pilot-2026-12-24/pt-stage2/`（`pt_sampler.c`、`analyze_pt.py`、`analyze_mu.py`、`run_formal.sh`、`run_mu.sh`、`run_mu2.sh`、`data/` 约 6 MB）。未使用克隆仓库 `repo/` 的任何内容；未改主论文/游戏，未提交/推送/联系任何人。
 
 ---
 

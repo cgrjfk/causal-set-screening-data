@@ -10,7 +10,7 @@ Pinning the ordering fraction to the 4D sprinkling value $f\approx0.09$ does not
 **想法来源：** aily；**执行：** Nyx
 **状态：** 第四阶段完成。**核心结果：把 ordering fraction 钉在四维 sprinkling 的 f≈0.09 后，均匀测度（自然标记）下的条件典型构型不是流形样，而是 KR 型熵结构**——高度≈2、link fraction≈1.0、宽度比例≈0.50、区间维度无定义（几乎没有大区间），与同 f 的 KR 二部对照几乎不可区分。N=64 时 score_d4 中位数 1.97、严格通过率 0；N=128 时 score_d4 中位数 3.8、通过率 0，**随 N 增大离四维校准更远，不是更近**。事前主观估计（流形样概率 15%–25%）落空。
 
-数据/脚本：`~/workspace/goals/goal/hidden_files/screening-pilot-2026-12-24/conditional-stage4/`（`PREREGISTERED_CRITERIA.md`、`pt_sampler_cond.c`、`analyze_cond.py`、`run_formal.sh`、`run_window.sh`、`data/` 约 190 MB）。未使用克隆仓库 `repo/` 的任何内容；未改主论文/游戏，未提交/推送/联系任何人。欧氏化、自然标记测度结论不外推洛伦兹动力学。
+数据/脚本：`<historical internal path>/hidden_files/screening-pilot-2026-12-24/conditional-stage4/`（`PREREGISTERED_CRITERIA.md`、`pt_sampler_cond.c`、`analyze_cond.py`、`run_formal.sh`、`run_window.sh`、`data/` 约 190 MB）。未使用克隆仓库 `repo/` 的任何内容；未改主论文/游戏，未提交/推送/联系任何人。欧氏化、自然标记测度结论不外推洛伦兹动力学。
 
 ---
 

@@ -4,6 +4,10 @@ MBAR reweighting of mu-umbrella PT snapshots to uniform conditional
 distribution on an f-window; panel observables vs sprinkling calibration.
 Independent implementation for this stage (2026-12-24), reusing the
 observable definitions of pilot.py by import (same directory tree)."""
+
+if __name__ == "__main__" and any(a in ("-h", "--help") for a in __import__("sys").argv[1:]):
+    print(__doc__)
+    raise SystemExit(0)
 import csv, json, math, os, sys
 import numpy as np
 
