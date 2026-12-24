@@ -1,3 +1,4 @@
+import zlib
 #!/usr/bin/env python3
 """Stage 3 scan: BDG-style cancelling (alternating-sign) action families.
 Reuses pilot.py observables/score and parent sampler binaries; data in ./data.
@@ -38,7 +39,7 @@ def run_point(args):
     out = {"name": name, "c": list(c), "N": N, "inits": {}}
     for init, seed in [("empty", 31000), ("chain", 32000)]:
         tag = f"{prefix}_N{N}_{name}_{init}"
-        series, snap = run_chain(N, c, seed + abs(hash(name)) % 100000,
+        series, snap = run_chain(N, c, seed + zlib.crc32(name.encode()) % 100000,
                                  proposals, burnin, init, tag)
         obs = [observables(A) for A in parse_snapshots(snap, N)]
         fser = np.array([float(r["ordering_fraction"]) for r in series])

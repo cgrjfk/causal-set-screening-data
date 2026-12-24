@@ -2,7 +2,7 @@
 """Screening-dynamics pilot: exact validation, calibration, parameter scan.
 Independent implementation written for this pilot (2026-12-24).
 """
-import argparse, csv, itertools, json, math, os, subprocess, sys
+import argparse, zlib, csv, itertools, json, math, os, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np
 
@@ -300,7 +300,7 @@ def run_point(args):
     for init, seed in [("empty", 1000), ("chain", 2000)]:
         tag = f"{os.environ.get('TAG_PREFIX','scan')}_N{N}_{name}_{init}"
         series, snap, log = run_sampler(
-            N, c, seed=seed + abs(hash(name)) % 100000, proposals=proposals,
+            N, c, seed=seed + zlib.crc32(name.encode()) % 100000, proposals=proposals,
             burnin=burnin, record_every=5000, init=init,
             snapshot_every=10000, tag=tag)
         snaps = parse_snapshots(snap, N)

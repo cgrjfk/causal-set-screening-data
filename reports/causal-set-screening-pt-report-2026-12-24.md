@@ -1,5 +1,11 @@
 # 因果集筛选动力学第二阶段：Parallel Tempering 测自由能差与 P_N 标度
 
+## Parallel Tempering and Branch Weights (Stage 2)
+
+## English Abstract
+
+Parallel-tempering and umbrella runs indicate that the sparse manifoldlike branch loses equilibrium weight as $N$ grows from 64 to 128, for both the near-4D and near-3D directions. Note: the quantitative $\Delta F$ values in this report were later superseded (see the correction note in the synthesis report); only the qualitative collapse conclusion stands. (Report body in Chinese.)
+
 **日期：** 2026-12-24
 **想法来源：** aily；**执行：** Nyx
 **状态：** 第二阶段完成。**核心结果：稀疏流形样支的权重随 N 塌缩。** N=64 时稀疏支自由能低于致密支约 39（近四维方向）；N=128 时稀疏支自由能高于致密支约 420（近四维）/约 450（近三维），平衡典型构型是致密层状结构，严格筛选通过率 \(P_N\approx0\)。系数按 \(c\propto1/N\) 缩放（N=128 取 c/2）仍不够，致密支仍以 \(\Delta F\approx+40\)–\(55\) 占优。

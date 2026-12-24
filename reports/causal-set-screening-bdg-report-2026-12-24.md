@@ -1,5 +1,11 @@
 # 因果集筛选动力学第三阶段：BDG 式抵消型作用量族再筛
 
+## BDG-Style Cancelling Action Family (Stage 3)
+
+## English Abstract
+
+We screen Benincasa-Dowker-Glaser-style alternating-sign actions, perturbations, an alternating geometric family, and LP-designed moment-cancelling directions at $N=64$--$128$. Strict screening pass rate is zero everywhere; manifoldlike configurations do not form even a metastable branch in this family. Quantitative $\Delta F$ values herein are superseded (see correction note). (Report body in Chinese.)
+
 **日期：** 2026-12-24
 **想法来源：** aily；**执行：** Nyx
 **状态：** 第三阶段完成。**核心结果：抵消型系数确实避开了第二阶段的 \(N^2\) 惩罚机制，但没有换来流形相——对手换成了熵相与致密支。** N=64 共扫 74 个参数点，严格筛选通过率全部为 0，仅 3 个点双初始化平衡且都不是流形样；N=128 对代表点做 μ-umbrella PT，稀疏支（\(f<0.25\)）相对致密支的自由能差 \(\Delta F\approx+290\)（BDG4 β=0.04）/ \(+429\)（LP 设计方向 β=0.04），且稀疏支本身是熵型结构（\(f\approx0.24\)、\(d_{\rm MM}\approx2.9\)），不是四维流形样。即使 μ 惩罚强到 \(-0.30\)，\(f<0.15\) 的构型占比仍为 0。

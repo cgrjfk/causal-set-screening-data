@@ -1,31 +1,75 @@
 # Causal-Set Screening Dynamics: Data and Code
 
 Data and code for *Screening Dynamics for a Manifold Phase in Causal Sets:
-A Negative Result* (Guorui Chen, draft 2026-12-24), companion to
-[causal-set-continuum](https://github.com/cgrjfk/causal-set-continuum).
+A Negative Result* (Guorui Chen, 2026), companion to
+[causal-set-continuum](https://github.com/cgrjfk/causal-set-continuum)
+(manuscript source in `paper-screening/` there).
+
+**Question.** Can a generalized interval-abundance action
+$S = \sum_{k=1}^{4} c_k N_k$ make four-dimensional manifoldlike causal sets
+*typical* in the naturally labelled, Euclideanized equilibrium ensemble,
+with typicality surviving as $N$ grows? **Answer (negative):** in the
+explored action family, no. Fixing the four-dimensional ordering fraction
+does not produce four-dimensional manifold structure: the conditional
+typical configuration is Kleitman–Rothschild-type bipartite entropy
+structure (0/9600 snapshots pass strict screening at $N=64$–$128$).
 
 ## Contents
 
-- `scripts/` — sampler (corrected addable/cover kernel, C), screening scans,
-  parallel-tempering and conditional-ensemble drivers, dimension-estimator
-  benchmark, BDG phase-diagram scan/analysis (Python).
+- `scripts/` — sampler (corrected addable/cover Metropolis–Hastings kernel,
+  C), screening scans, parallel-tempering and conditional-ensemble drivers,
+  dimension-estimator benchmark, BDG phase-diagram scan/analysis (Python).
+  Note: a few drivers appear both at the top level of `scripts/` and inside
+  the dated subdirectories (identical copies kept from the original runs).
 - `summary/` — per-run summary tables (CSV/JSON): pilot scan, PT stage 2,
   BDG stage 3, conditional ensemble stage 4, estimator benchmark, BDG phase
   diagram.
-- `reports/` — internal round reports (Chinese, with English abstracts)
-  underlying the manuscript, including the correction note on the
-  mu-umbrella free-energy estimates.
+- `reports/` — internal round reports underlying the manuscript. Report
+  bodies are in Chinese; each report carries an English title and abstract.
+  The English manuscript is in
+  [causal-set-continuum/paper-screening](https://github.com/cgrjfk/causal-set-continuum/tree/main/paper-screening).
 
-## Notes
+## Reproducing
 
-- Raw configuration snapshots and logs (~375 MB) are not in git history;
-  they can be regenerated from the scripts with the recorded parameters, or
-  provided on request.
-- The mu-umbrella ΔF values in stage-2/3 reports are superseded: see the
-  correction note in `reports/causal-set-screening-negative-result-2026-12-24.md`
-  and §6 of the manuscript. Do not cite them quantitatively.
-- Ensemble scope: naturally labelled posets, Euclideanized equilibrium
-  ensemble, N ≤ 128.
+Requirements: a C compiler and Python 3 with NumPy.
+
+```sh
+# build the sampler (example)
+cc -O2 -o screen_sampler scripts/screen_sampler.c -lm
+# pilot scan / benchmark / phase diagram drivers
+python3 scripts/pilot.py --help
+python3 scripts/benchmark.py
+python3 scripts/scan.py --help
+```
+
+Random seeds are fixed constants in the drivers (recorded in the summary
+tables where applicable), so reruns with the recorded parameters reproduce
+the summary statistics up to Monte Carlo error. Raw configuration snapshots
+and logs (~375 MB) are not in git history; they can be regenerated from the
+scripts with the recorded parameters, or provided on request.
+
+## Important correction
+
+The $\mu$-umbrella free-energy ($\Delta F$) values in the stage-2/3 reports
+are **superseded**: the occupancy method was falsified by later runs (sign
+instability at fixed parameters). See the correction note in
+`reports/causal-set-screening-negative-result-2026-12-24.md` and §6 of the
+manuscript. **Do not cite those $\Delta F$ values quantitatively**; the
+qualitative conclusions rest on hysteresis, branch structure, and the
+conditional-ensemble results.
+
+## Scope
+
+Naturally labelled posets, uniform base measure, Euclideanized equilibrium
+ensemble, $N \le 128$. Results do not directly extend to the unlabelled
+measure or to Lorentzian quantum summation.
+
+## Citation
+
+If you use this data or code, please cite the manuscript:
+Guorui Chen, *Screening Dynamics for a Manifold Phase in Causal Sets:
+A Negative Result* (2026), and this repository:
+https://github.com/cgrjfk/causal-set-screening-data
 
 ## License
 

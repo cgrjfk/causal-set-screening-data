@@ -1,5 +1,11 @@
 # 因果集筛选动力学 Pilot 报告
 
+## Screening Dynamics Pilot Report (Stage 1)
+
+## English Abstract
+
+We scan generalized interval-abundance actions $S=\sum c_kN_k$ at $N=64$ with an exactly validated addable/cover sampler. No stable four-dimensional manifold phase is found; a finite-size near-4D candidate region ($d_{\rm MM}\approx3.6$) sits against a first-order-like boundary, and a cleaner near-3D basin appears. $N=128$ rechecks are strongly hysteretic. (Report body in Chinese.)
+
 **日期：** 2026-12-24
 **想法来源：** aily；**执行：** Nyx
 **状态：** pilot 已跑完第一轮；结论为**未找到稳定的四维流形相**，但找到一个 N=64 平衡的近四维（d≈3.5）候选区域和一个平衡的近三维区域，N=128 复核被强滞后/未平衡挡住。

@@ -1,5 +1,11 @@
 # 因果集筛选动力学第四阶段：条件系综测试（固定 f≈0.09，典型构型是什么）
 
+## Conditional Ensemble at Fixed Ordering Fraction (Stage 4)
+
+## English Abstract
+
+Pinning the ordering fraction to the 4D sprinkling value $f\approx0.09$ does not yield manifoldlike typical configurations: at $N=64$ and $128$ the sampled conditional ensemble is Kleitman-Rothschild bipartite entropy structure (height $\approx2$, link fraction $\approx1.000$ vs 4D calibration $0.651$), with 0/9600 snapshots passing strict screening. Fixing the 4D ordering fraction does not imply 4D manifold structure. (Report body in Chinese.)
+
 **日期：** 2026-12-24
 **想法来源：** aily；**执行：** Nyx
 **状态：** 第四阶段完成。**核心结果：把 ordering fraction 钉在四维 sprinkling 的 f≈0.09 后，均匀测度（自然标记）下的条件典型构型不是流形样，而是 KR 型熵结构**——高度≈2、link fraction≈1.0、宽度比例≈0.50、区间维度无定义（几乎没有大区间），与同 f 的 KR 二部对照几乎不可区分。N=64 时 score_d4 中位数 1.97、严格通过率 0；N=128 时 score_d4 中位数 3.8、通过率 0，**随 N 增大离四维校准更远，不是更近**。事前主观估计（流形样概率 15%–25%）落空。

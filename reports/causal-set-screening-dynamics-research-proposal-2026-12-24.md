@@ -1,5 +1,11 @@
 # 从筛选构型到筛选动力学
 
+## From Screening Configurations to Screening Dynamics: Research Proposal
+
+## English Abstract
+
+Proposal for inverse-search screening of generalized causal-set actions: instead of selecting rare manifoldlike configurations, search action-parameter space for a finite-width basin where manifoldlike configurations are typical and remain so as $N$ grows, under a target-blind protocol with held-out observables. (Report body in Chinese.)
+
 ## 因果集中四维流形相的逆问题搜索
 
 **英文工作标题：** *From Screening Configurations to Screening Dynamics: An Inverse Search for a Four-Dimensional Manifoldlike Phase in Causal Set Theory*
