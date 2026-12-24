@@ -1,7 +1,8 @@
 # Causal-Set Screening Dynamics: Data and Code
 
 Data and code for *Screening Dynamics for a Manifold Phase in Causal Sets:
-A Negative Result* (Guorui Chen, 2026), companion to
+A Negative Result in the Naturally Labelled Ensemble* (Guorui Chen, 2026),
+companion to
 [causal-set-continuum](https://github.com/cgrjfk/causal-set-continuum)
 (manuscript source in `paper-screening/` there).
 
@@ -16,14 +17,19 @@ structure (0/9600 snapshots pass strict screening at $N=64$–$128$).
 
 ## Contents
 
+887 files in total (excluding `__pycache__` bytecode, which is not part
+of the repository contents).
+
 - `scripts/` — sampler (corrected addable/cover Metropolis–Hastings kernel,
   C), screening scans, parallel-tempering and conditional-ensemble drivers,
-  dimension-estimator benchmark, BDG phase-diagram scan/analysis (Python).
+  dimension-estimator benchmark, BDG phase-diagram scan/analysis (Python),
+  and `detection_power.py` (screener detection power on fresh $d=4$
+  sprinklings; see below).
   Note: a few drivers appear both at the top level of `scripts/` and inside
   the dated subdirectories (identical copies kept from the original runs).
 - `summary/` — per-run summary tables (CSV/JSON): pilot scan, PT stage 2,
   BDG stage 3, conditional ensemble stage 4, estimator benchmark, BDG phase
-  diagram.
+  diagram, and `detection_power_results.json`.
 - `reports/` — internal round reports underlying the manuscript. Report
   bodies are in Chinese; each report carries an English title and abstract.
   The English manuscript is in
@@ -53,6 +59,9 @@ scripts/screening-pilot-2026-12-24/sampler64 --n 16 --c1 -1 --c2 -0.2 \
 python3 scripts/pilot.py --help
 python3 scripts/benchmark.py
 python3 scripts/scan.py --help
+# screener detection power (fixed seed 20261226, ~10 s, NumPy only;
+# writes summary/detection_power_results.json)
+python3 scripts/detection_power.py
 ```
 
 Paths are repository-relative (override with `SCREENING_PILOT_DIR`,
@@ -64,6 +73,16 @@ instead of silently reusing stale results (set
 Note: `analyze_scan.py`'s `classify()` only names the two metastable
 branches (from `f` and height); it is not the manuscript's
 manifoldlikeness panel — see the docstring there.
+
+The detection-power table in the manuscript (mandatory-panel TPR/FNR and
+strict-pass rates at $N=64$/$128$) is reproduced exactly by
+`scripts/detection_power.py`: it is self-contained in this repository
+(`observables`/`sprinkling` from `scripts/estimators.py`, which uses
+`scripts/pilot.py`; the panel score is vendored verbatim from
+`scripts/benchmark.py`), uses fixed seed 20261226 with 200 calibration and
+400 test sprinklings per size, and writes
+`summary/detection_power_results.json`. Rerunning it regenerates that file
+byte-for-byte.
 
 Random seeds are fixed constants in the drivers (recorded in the summary
 tables where applicable), so reruns with the recorded parameters reproduce
@@ -94,7 +113,8 @@ measure or to Lorentzian quantum summation.
 
 If you use this data or code, please cite the manuscript:
 Guorui Chen, *Screening Dynamics for a Manifold Phase in Causal Sets:
-A Negative Result* (2026), and this repository:
+A Negative Result in the Naturally Labelled Ensemble* (2026), and this
+repository:
 https://github.com/cgrjfk/causal-set-screening-data
 
 ## License
